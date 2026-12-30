@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Louis Li的個人作品集。試玩零售對帳示範，瀏覽決策羅盤及公開專案。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Louis Li｜個人作品集</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="reconcile.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main"><span class="mark" aria-hidden="true">LL</span> <span>Louis Li</span></a>
+      <nav aria-label="主要導覽">
+        <a href="#reconcile">對帳示範</a>
+        <a href="#work">作品</a>
+        <a href="#services">服務</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap">
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <p class="identity">Louis Li</p>
+        <h1 id="intro">總額一樣，<br>差在哪一筆？</h1>
+        <p class="intro">我做表格比對、修手機頁面，也用 Python 把重複的步驟寫成腳本。這裡有一組能直接試算的對帳資料。</p>
+        <a class="button" href="#reconcile">試玩零售對帳 <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="featured" aria-labelledby="featured-title">
+        <div class="dial" aria-hidden="true"><span></span></div>
+        <div class="featured-copy">
+          <h2 id="featured-title">決策羅盤 <small>Decision Compass</small></h2>
+          <p>整理決策的假設、可能結果與反思問題。</p>
+          <a href="https://zhixuli0406.github.io/decision-compass/">開啟線上試用 <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="reconcile" class="demo" aria-labelledby="demo-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">新製概念作品 · 全虛構資料</p>
+          <h2 id="demo-title">零售 Excel 對帳</h2>
+          <p>兩張表合計都是 1,000 元。按訂單編號彙總撥款後，有兩筆差異。</p>
+        </div>
+      </div>
+      <div class="ledger">
+        <dl class="totals">
+          <div><dt>訂單應收合計</dt><dd id="orders-total">1,000 <small>元</small></dd></div>
+          <div><dt>平台撥款合計</dt><dd id="payouts-total">1,000 <small>元</small></dd></div>
+          <div class="total-alert"><dt>差異訂單</dt><dd id="difference-total">2 <small>筆</small></dd></div>
+        </dl>
+        <div class="table-tools">
+          <h3>逐筆核對</h3>
+          <button id="differences-toggle" type="button" aria-pressed="false" aria-controls="results" hidden>只看差異</button>
+        </div>
+        <p id="result-count" class="result-count" role="status">顯示 3 筆訂單</p>
+        <table>
+          <caption>金額單位為元。差額為撥款減應收。</caption>
+          <thead><tr><th scope="col">訂單</th><th scope="col">應收</th><th scope="col">撥款</th><th scope="col">差額</th></tr></thead>
+          <tbody id="results">
+            <tr><th scope="row">001</th><td>480</td><td>480</td><td>0</td></tr>
+            <tr><th scope="row">002</th><td>320</td><td>300</td><td class="negative">−20</td></tr>
+            <tr><th scope="row">003</th><td>200</td><td>220</td><td class="positive">+20</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>查看原始訂單及撥款</summary>
+          <div class="source-tables">
+            <table>
+              <caption>訂單明細（元）</caption>
+              <thead><tr><th scope="col">訂單</th><th scope="col">應收</th></tr></thead>
+              <tbody id="orders">
+                <tr><th scope="row">001</th><td>480</td></tr>
+                <tr><th scope="row">002</th><td>320</td></tr>
+                <tr><th scope="row">003</th><td>200</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>撥款明細（元）</caption>
+              <thead><tr><th scope="col">訂單</th><th scope="col">撥款</th></tr></thead>
+              <tbody id="payouts">
+                <tr><th scope="row">001</th><td>200</td></tr>
+                <tr><th scope="row">001</th><td>280</td></tr>
+                <tr><th scope="row">002</th><td>300</td></tr>
+                <tr><th scope="row">003</th><td>220</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-head"><h2 id="work-title">公開作品</h2></div>
+      <div class="work-grid">
+        <article><h3>Decision Compass</h3><p>把機率估計與反思提問放進同一套決策工具。</p><a href="https://github.com/zhixuli0406/decision-compass">Decision Compass 原始碼 <span aria-hidden="true">↗</span></a></article>
+        <article><h3>Agent Arena</h3><p>讓 AI 代理參與配對比賽的競技場，網頁可觀戰。</p><a href="https://github.com/zhixuli0406/agent-arena">Agent Arena 原始碼 <span aria-hidden="true">↗</span></a></article>
+        <article><h3>Baton</h3><p>依工具的能力分派開發工作，遇到用量上限時保留交接資訊。</p><a href="https://github.com/zhixuli0406/baton">Baton 原始碼 <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+
+    <section id="services" class="services" aria-labelledby="services-title">
+      <div>
+        <h2 id="services-title">服務範圍</h2>
+        <ul>
+          <li>比對試算表、找出缺漏與金額差異</li>
+          <li>修正手機頁面的跑版與操作問題</li>
+          <li>用 Python 批次整理檔案、處理重複流程</li>
+        </ul>
+      </div>
+      <p class="rates"><span>費率參考</span><strong>US$25–35 <small>/ 小時</small></strong>按件另議</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>Louis Li</span><a href="https://github.com/zhixuli0406">GitHub 個人檔案 <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>
