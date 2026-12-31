@@ -1,67 +1,191 @@
 "use strict";
 
-const formatter = new Intl.NumberFormat("zh-TW");
-const readRows = (id) => Array.from(document.getElementById(id).rows, ({ cells }) => [
-  cells[0].textContent,
-  Number(cells[1].textContent),
-]);
+(function initResumeApp() {
+  const formatter = new Intl.NumberFormat("zh-TW");
 
-const orders = readRows("orders");
-const payouts = readRows("payouts");
-const payoutsByOrder = new Map();
-for (const [id, amount] of payouts) {
-  payoutsByOrder.set(id, (payoutsByOrder.get(id) ?? 0) + amount);
-}
+  // Print button binding without inline event handlers (strict CSP)
+  const printButton = document.getElementById("print-resume");
+  if (printButton) {
+    printButton.addEventListener("click", () => {
+      window.print();
+    });
+  }
 
-const results = orders.map(([id, expected]) => {
-  const paid = payoutsByOrder.get(id) ?? 0;
-  return { id, expected, paid, difference: paid - expected };
-});
-const differences = results.filter(({ difference }) => difference !== 0);
+  // Disclosure toggle for raw simulated source tables (always visible in print via CSS)
+  const sourceToggle = document.getElementById("source-toggle");
+  const sourcePanel = document.getElementById("source-panel");
+  if (sourceToggle && sourcePanel) {
+    const setExpanded = (expanded) => {
+      sourceToggle.setAttribute("aria-expanded", String(expanded));
+      sourcePanel.classList.toggle("is-collapsed", !expanded);
+    };
+    setExpanded(false);
+    sourceToggle.addEventListener("click", () => {
+      const currentlyExpanded = sourceToggle.getAttribute("aria-expanded") === "true";
+      setExpanded(!currentlyExpanded);
+    });
+  }
 
-function setTotal(id, amount, unit) {
-  const label = document.createElement("small");
-  label.textContent = unit;
-  document.getElementById(id).replaceChildren(formatter.format(amount), " ", label);
-}
+  const ordersBody = document.getElementById("orders");
+  const payoutsBody = document.getElementById("payouts");
+  const resultsBody = document.getElementById("results");
+  const filterGroup = document.getElementById("filter-group");
+  const filterAllButton = document.getElementById("filter-all");
+  const filterDiffButton = document.getElementById("filter-diff");
+  const statusLine = document.getElementById("result-count");
 
-function sum(rows) {
-  return rows.reduce((total, [, amount]) => total + amount, 0);
-}
+  if (!ordersBody || !payoutsBody || !resultsBody) {
+    return;
+  }
 
-setTotal("orders-total", sum(orders), "元");
-setTotal("payouts-total", sum(payouts), "元");
-setTotal("difference-total", differences.length, "筆");
+  function readLedgerRows(tbody) {
+    return Array.from(tbody.rows, (row) => ({
+      id: row.cells[0].textContent.trim(),
+      amount: Number(row.cells[1].textContent.trim().replaceAll(",", "")),
+    }));
+  }
 
-const table = document.getElementById("results");
-const toggle = document.getElementById("differences-toggle");
-const count = document.getElementById("result-count");
+  const orders = readLedgerRows(ordersBody);
+  const payouts = readLedgerRows(payoutsBody);
 
-function render(onlyDifferences) {
-  const visible = onlyDifferences ? differences : results;
-  const rows = visible.map(({ id, expected, paid, difference }) => {
-    const row = document.createElement("tr");
-    const order = document.createElement("th");
-    order.scope = "row";
-    order.textContent = id;
-    row.append(order);
-    row.insertCell().textContent = formatter.format(expected);
-    row.insertCell().textContent = formatter.format(paid);
+  // Aggregate payouts by string order ID to preserve leading zeros
+  const payoutSummary = new Map();
+  for (const { id, amount } of payouts) {
+    const current = payoutSummary.get(id) ?? { total: 0, count: 0 };
+    current.total += amount;
+    current.count += 1;
+    payoutSummary.set(id, current);
+  }
 
-    const delta = row.insertCell();
-    if (difference === 0) {
-      delta.textContent = "0";
-    } else {
-      delta.className = difference < 0 ? "negative" : "positive";
-      delta.textContent = (difference < 0 ? "−" : "+") + formatter.format(Math.abs(difference));
+  const reconciledRows = orders.map(({ id, amount: expected }) => {
+    const entry = payoutSummary.get(id) ?? { total: 0, count: 0 };
+    const difference = entry.total - expected;
+    let note = "金額吻合";
+    if (difference === 0 && entry.count > 1) {
+      note = `合併 ${entry.count} 筆撥款，金額吻合`;
+    } else if (difference < 0) {
+      note = `少撥 ${formatter.format(Math.abs(difference))} 元`;
+    } else if (difference > 0) {
+      note = `溢撥 ${formatter.format(difference)} 元`;
     }
-    return row;
+    return { id, expected, paid: entry.total, difference, note };
   });
-  table.replaceChildren(...rows);
-  count.textContent = onlyDifferences ? `顯示 ${visible.length} 筆差異訂單` : `顯示 ${visible.length} 筆訂單`;
-  toggle.setAttribute("aria-pressed", String(onlyDifferences));
-}
 
-toggle.addEventListener("click", () => render(toggle.getAttribute("aria-pressed") === "false"));
-render(false);
-toggle.hidden = false;
+  const differenceCount = reconciledRows.filter((row) => row.difference !== 0).length;
+
+  function sumAmounts(rows) {
+    return rows.reduce((total, row) => total + row.amount, 0);
+  }
+
+  function updateSummaryValue(elementId, value, unitLabel) {
+    const target = document.getElementById(elementId);
+    if (!target) {
+      return;
+    }
+    const unitSpan = document.createElement("span");
+    unitSpan.className = "unit";
+    unitSpan.textContent = unitLabel;
+    target.replaceChildren(formatter.format(value), " ", unitSpan);
+  }
+
+  updateSummaryValue("orders-total", sumAmounts(orders), "元");
+  updateSummaryValue("payouts-total", sumAmounts(payouts), "元");
+  updateSummaryValue("difference-total", differenceCount, "筆");
+
+  // Build all rows once so print CSS can always render 001-003 without altering screen filter state
+  function buildAllRows() {
+    const fragment = document.createDocumentFragment();
+    for (const item of reconciledRows) {
+      const tr = document.createElement("tr");
+      tr.dataset.hasDiff = String(item.difference !== 0);
+
+      const idCell = document.createElement("th");
+      idCell.scope = "row";
+      idCell.className = "order-id";
+      idCell.textContent = item.id;
+      tr.append(idCell);
+
+      const expectedCell = tr.insertCell();
+      expectedCell.className = "num";
+      expectedCell.textContent = formatter.format(item.expected);
+
+      const paidCell = tr.insertCell();
+      paidCell.className = "num";
+      paidCell.textContent = formatter.format(item.paid);
+
+      const diffCell = tr.insertCell();
+      if (item.difference === 0) {
+        diffCell.className = "num delta-zero";
+        diffCell.textContent = "0";
+      } else if (item.difference < 0) {
+        diffCell.className = "num delta-neg";
+        diffCell.textContent = `−${formatter.format(Math.abs(item.difference))}`;
+      } else {
+        diffCell.className = "num delta-pos";
+        diffCell.textContent = `+${formatter.format(item.difference)}`;
+      }
+
+      const noteCell = tr.insertCell();
+      noteCell.className = "note-col";
+      noteCell.textContent = item.note;
+
+      fragment.append(tr);
+    }
+    resultsBody.replaceChildren(fragment);
+  }
+
+  function applyFilter(mode) {
+    const onlyDiff = mode === "diff";
+    let visibleCount = 0;
+
+    for (const tr of resultsBody.rows) {
+      const hasDiff = tr.dataset.hasDiff === "true";
+      const hideOnScreen = onlyDiff && !hasDiff;
+      tr.classList.toggle("is-filtered-out", hideOnScreen);
+      if (!hideOnScreen) {
+        visibleCount += 1;
+      }
+    }
+
+    if (statusLine) {
+      statusLine.textContent = onlyDiff
+        ? `目前顯示 ${visibleCount} 筆差異訂單（模擬資料）`
+        : `目前顯示 ${visibleCount} 筆訂單（模擬資料）`;
+    }
+
+    if (filterAllButton && filterDiffButton) {
+      filterAllButton.setAttribute("aria-pressed", String(!onlyDiff));
+      filterDiffButton.setAttribute("aria-pressed", String(onlyDiff));
+    }
+  }
+
+  buildAllRows();
+
+  if (filterGroup && filterAllButton && filterDiffButton) {
+    filterAllButton.textContent = `全部訂單（${reconciledRows.length}）`;
+    filterDiffButton.textContent = `只看差異（${differenceCount}）`;
+
+    const buttons = [filterAllButton, filterDiffButton];
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        applyFilter(button.dataset.mode);
+      });
+
+      // Support Left/Right arrow keys between segmented filter buttons
+      button.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+          return;
+        }
+        event.preventDefault();
+        const nextButton = button === filterAllButton ? filterDiffButton : filterAllButton;
+        nextButton.focus();
+        applyFilter(nextButton.dataset.mode);
+      });
+    }
+
+    filterGroup.hidden = false;
+  }
+
+  applyFilter("all");
+})();

@@ -3,120 +3,269 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Louis Li的個人作品集。試玩零售對帳示範，瀏覽決策羅盤及公開專案。">
+  <meta name="description" content="Louis Li 個人履歷網站。專注 Excel 與 CSV 對帳、手機網頁跑版修正與 Python 批次自動化，附可操作零售對帳示範與公開作品紀錄。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Louis Li｜個人作品集</title>
+  <title>Louis Li｜個人履歷與實作作品集</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="reconcile.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">跳至主要內容</a>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#main"><span class="mark" aria-hidden="true">LL</span> <span>Louis Li</span></a>
-      <nav aria-label="主要導覽">
+    <div class="container header-bar">
+      <a class="brand" href="#main">
+        <span class="brand-mark" aria-hidden="true">LL</span>
+        <span class="brand-name">Louis Li</span>
+      </a>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a href="#capabilities">專長範圍</a>
         <a href="#reconcile">對帳示範</a>
-        <a href="#work">作品</a>
-        <a href="#services">服務</a>
+        <a href="#projects">公開作品</a>
+        <a href="#terms">費率與洽詢</a>
       </nav>
+      <button id="print-resume" class="nav-print" type="button">列印履歷</button>
     </div>
   </header>
-  <main id="main" tabindex="-1" class="wrap">
-    <section class="hero" aria-labelledby="intro">
-      <div>
-        <p class="identity">Louis Li</p>
-        <h1 id="intro">總額一樣，<br>差在哪一筆？</h1>
-        <p class="intro">我做表格比對、修手機頁面，也用 Python 把重複的步驟寫成腳本。這裡有一組能直接試算的對帳資料。</p>
-        <a class="button" href="#reconcile">試玩零售對帳 <span aria-hidden="true">↓</span></a>
-      </div>
-      <aside class="featured" aria-labelledby="featured-title">
-        <div class="dial" aria-hidden="true"><span></span></div>
-        <div class="featured-copy">
-          <h2 id="featured-title">決策羅盤 <small>Decision Compass</small></h2>
-          <p>整理決策的假設、可能結果與反思問題。</p>
-          <a href="https://zhixuli0406.github.io/decision-compass/">開啟線上試用 <span aria-hidden="true">↗</span></a>
+
+  <main id="main" tabindex="-1" class="container resume-sheet">
+    <section id="capabilities" class="masthead" aria-labelledby="resume-heading">
+      <div class="masthead-top">
+        <h1 id="resume-heading">Excel 對帳、手機修版與 <span class="nowrap">Python 自動化</span>，交出能逐筆驗收的結果。</h1>
+        <p class="masthead-summary">
+          我是 Louis Li，承接試算表核對、手機網頁修正與重複流程腳本化。下方直接提供可操作的零售對帳示範與已公開的 GitHub 實作，方便先確認做法再透過原平台洽詢。
+        </p>
+        <div class="masthead-action">
+          <a class="primary-cta" href="#reconcile">試算零售對帳示範 <span aria-hidden="true">↓</span></a>
         </div>
-      </aside>
+      </div>
+
+      <div class="capability-grid" aria-label="核心服務價值">
+        <article class="capability-item">
+          <h2>Excel 與 CSV 對帳</h2>
+          <p>比對訂單與撥款等多份表格，以字串保留訂單編號前導零，按編號彙總並抓出總額相同卻藏在明細裡的缺漏與差額。</p>
+        </article>
+        <article class="capability-item">
+          <h2>手機網頁修正</h2>
+          <p>處理手機版跑版、水平溢出、表格截斷與按鈕不易點擊等操作問題，兼顧鍵盤導覽與小螢幕閱讀體驗。</p>
+        </article>
+        <article class="capability-item">
+          <h2>Python 自動化</h2>
+          <p>把人工反覆執行的批次檔案整理、格式清理與對帳核對步驟寫成可重複執行的 Python 腳本，減少手動失誤。</p>
+        </article>
+      </div>
     </section>
 
-    <section id="reconcile" class="demo" aria-labelledby="demo-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">新製概念作品 · 全虛構資料</p>
-          <h2 id="demo-title">零售 Excel 對帳</h2>
-          <p>兩張表合計都是 1,000 元。按訂單編號彙總撥款後，有兩筆差異。</p>
-        </div>
+    <section id="reconcile" class="resume-section" aria-labelledby="reconcile-heading">
+      <div class="section-header">
+        <h2 id="reconcile-heading">零售 Excel 對帳互動示範</h2>
+        <p class="section-lead">
+          模擬示範（全虛構資料）：以下兩份原始表的總額都是 1,000 元，單看合計難以察覺異常。以字串保留前導零並按訂單編號彙總撥款後，系統逐筆算出撥款減應收的差額，立即標出兩筆異常訂單。
+        </p>
       </div>
-      <div class="ledger">
-        <dl class="totals">
-          <div><dt>訂單應收合計</dt><dd id="orders-total">1,000 <small>元</small></dd></div>
-          <div><dt>平台撥款合計</dt><dd id="payouts-total">1,000 <small>元</small></dd></div>
-          <div class="total-alert"><dt>差異訂單</dt><dd id="difference-total">2 <small>筆</small></dd></div>
-        </dl>
-        <div class="table-tools">
-          <h3>逐筆核對</h3>
-          <button id="differences-toggle" type="button" aria-pressed="false" aria-controls="results" hidden>只看差異</button>
-        </div>
-        <p id="result-count" class="result-count" role="status">顯示 3 筆訂單</p>
-        <table>
-          <caption>金額單位為元。差額為撥款減應收。</caption>
-          <thead><tr><th scope="col">訂單</th><th scope="col">應收</th><th scope="col">撥款</th><th scope="col">差額</th></tr></thead>
-          <tbody id="results">
-            <tr><th scope="row">001</th><td>480</td><td>480</td><td>0</td></tr>
-            <tr><th scope="row">002</th><td>320</td><td>300</td><td class="negative">−20</td></tr>
-            <tr><th scope="row">003</th><td>200</td><td>220</td><td class="positive">+20</td></tr>
-          </tbody>
-        </table>
-        <details>
-          <summary>查看原始訂單及撥款</summary>
-          <div class="source-tables">
-            <table>
-              <caption>訂單明細（元）</caption>
-              <thead><tr><th scope="col">訂單</th><th scope="col">應收</th></tr></thead>
-              <tbody id="orders">
-                <tr><th scope="row">001</th><td>480</td></tr>
-                <tr><th scope="row">002</th><td>320</td></tr>
-                <tr><th scope="row">003</th><td>200</td></tr>
-              </tbody>
-            </table>
-            <table>
-              <caption>撥款明細（元）</caption>
-              <thead><tr><th scope="col">訂單</th><th scope="col">撥款</th></tr></thead>
-              <tbody id="payouts">
-                <tr><th scope="row">001</th><td>200</td></tr>
-                <tr><th scope="row">001</th><td>280</td></tr>
-                <tr><th scope="row">002</th><td>300</td></tr>
-                <tr><th scope="row">003</th><td>220</td></tr>
-              </tbody>
-            </table>
+
+      <div class="ledger-panel">
+        <dl class="ledger-summary" aria-label="對帳摘要指標">
+          <div class="summary-cell">
+            <dt>訂單應收合計</dt>
+            <dd id="orders-total">1,000 <span class="unit">元</span></dd>
           </div>
-        </details>
+          <div class="summary-cell">
+            <dt>平台撥款合計</dt>
+            <dd id="payouts-total">1,000 <span class="unit">元</span></dd>
+          </div>
+          <div class="summary-cell summary-cell-alert">
+            <dt>檢出差異訂單</dt>
+            <dd id="difference-total">2 <span class="unit">筆</span></dd>
+          </div>
+        </dl>
+
+        <div class="ledger-toolbar">
+          <div class="toolbar-meta">
+            <h3>逐筆核對結果</h3>
+            <p id="result-count" class="status-line" role="status" aria-live="polite">目前顯示 3 筆訂單（模擬資料）</p>
+            <p class="print-only-status">列印完整明細：共 3 筆模擬訂單（001 至 003），檢出 2 筆差異</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="核對結果篩選" id="filter-group" hidden>
+            <button id="filter-all" type="button" class="segment-btn" aria-pressed="true" data-mode="all">全部訂單（3）</button>
+            <button id="filter-diff" type="button" class="segment-btn" aria-pressed="false" data-mode="diff">只看差異（2）</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <caption>模擬示範資料，金額單位為元。差額計算方式為撥款彙總減去應收金額。</caption>
+            <thead>
+              <tr>
+                <th scope="col">訂單</th>
+                <th scope="col" class="num">應收</th>
+                <th scope="col" class="num">撥款</th>
+                <th scope="col" class="num">差額</th>
+                <th scope="col" class="note-col">核對說明</th>
+              </tr>
+            </thead>
+            <tbody id="results">
+              <tr>
+                <th scope="row" class="order-id">001</th>
+                <td class="num">480</td>
+                <td class="num">480</td>
+                <td class="num delta-zero">0</td>
+                <td class="note-col">合併 2 筆撥款，金額吻合</td>
+              </tr>
+              <tr>
+                <th scope="row" class="order-id">002</th>
+                <td class="num">320</td>
+                <td class="num">300</td>
+                <td class="num delta-neg">−20</td>
+                <td class="note-col">少撥 20 元</td>
+              </tr>
+              <tr>
+                <th scope="row" class="order-id">003</th>
+                <td class="num">200</td>
+                <td class="num">220</td>
+                <td class="num delta-pos">+20</td>
+                <td class="note-col">溢撥 20 元</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="source-section">
+          <button id="source-toggle" class="source-toggle" type="button" aria-expanded="true" aria-controls="source-panel">
+            <span class="toggle-caret" aria-hidden="true"></span>
+            <span>展開檢視原始兩份模擬表（訂單明細與撥款明細）</span>
+          </button>
+          <div id="source-panel" class="source-panel">
+            <h4 class="print-only-heading">原始兩份模擬表（訂單明細與撥款明細）</h4>
+            <p class="source-note">
+              模擬資料設計說明：原始撥款表中，訂單 001 分兩次入帳（200 元與 280 元）；編號以文字格式保留前導零，避免在試算表中被轉成數字 1、2、3。
+            </p>
+            <div class="source-grid">
+              <div class="source-block">
+                <table class="source-table">
+                  <caption>原始訂單明細（模擬資料，單位：元）</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">訂單編號</th>
+                      <th scope="col" class="num">應收</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders">
+                    <tr><th scope="row" class="order-id">001</th><td class="num">480</td></tr>
+                    <tr><th scope="row" class="order-id">002</th><td class="num">320</td></tr>
+                    <tr><th scope="row" class="order-id">003</th><td class="num">200</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="source-block">
+                <table class="source-table">
+                  <caption>原始撥款明細（模擬資料，單位：元）</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">訂單編號</th>
+                      <th scope="col" class="num">單筆撥款</th>
+                    </tr>
+                  </thead>
+                  <tbody id="payouts">
+                    <tr><th scope="row" class="order-id">001</th><td class="num">200</td></tr>
+                    <tr><th scope="row" class="order-id">001</th><td class="num">280</td></tr>
+                    <tr><th scope="row" class="order-id">002</th><td class="num">300</td></tr>
+                    <tr><th scope="row" class="order-id">003</th><td class="num">220</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="work" aria-labelledby="work-title">
-      <div class="section-head"><h2 id="work-title">公開作品</h2></div>
-      <div class="work-grid">
-        <article><h3>Decision Compass</h3><p>把機率估計與反思提問放進同一套決策工具。</p><a href="https://github.com/zhixuli0406/decision-compass">Decision Compass 原始碼 <span aria-hidden="true">↗</span></a></article>
-        <article><h3>Agent Arena</h3><p>讓 AI 代理參與配對比賽的競技場，網頁可觀戰。</p><a href="https://github.com/zhixuli0406/agent-arena">Agent Arena 原始碼 <span aria-hidden="true">↗</span></a></article>
-        <article><h3>Baton</h3><p>依工具的能力分派開發工作，遇到用量上限時保留交接資訊。</p><a href="https://github.com/zhixuli0406/baton">Baton 原始碼 <span aria-hidden="true">↗</span></a></article>
+    <section id="projects" class="resume-section" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading">已核實公開作品與實作貢獻</h2>
+        <p class="section-lead">
+          以下皆為可公開查核的個人儲存庫與線上工具，不列出未公開案件、虛構雇主或推估數據。
+        </p>
+      </div>
+
+      <div class="project-list">
+        <article class="project-row">
+          <div class="project-title-col">
+            <h3>Decision Compass（決策羅盤）</h3>
+            <p class="project-role">互動決策網頁工具</p>
+          </div>
+          <div class="project-body-col">
+            <p>
+              將決策假設、機率估計、可能結果與反思提問整合於同一套網頁介面，並發佈為無須安裝即可直接試用的線上版本。
+            </p>
+            <div class="project-links">
+              <a href="https://zhixuli0406.github.io/decision-compass/">開啟線上試用 <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/zhixuli0406/decision-compass">檢視原始碼 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="project-title-col">
+            <h3>Agent Arena</h3>
+            <p class="project-role">配對比賽與網頁觀戰介面</p>
+          </div>
+          <div class="project-body-col">
+            <p>
+              實作讓 AI 代理參與配對比賽的競技場系統，並提供可直接在瀏覽器檢視對戰過程的網頁觀戰畫面。
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/zhixuli0406/agent-arena">檢視原始碼 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="project-title-col">
+            <h3>Baton</h3>
+            <p class="project-role">開發工作分派與交接工具</p>
+          </div>
+          <div class="project-body-col">
+            <p>
+              依據不同工具的能力分派開發工作，並在遇到用量上限時保留交接資訊，確保自動化與協作流程能順暢銜接。
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/zhixuli0406/baton">檢視原始碼 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="services" class="services" aria-labelledby="services-title">
-      <div>
-        <h2 id="services-title">服務範圍</h2>
-        <ul>
-          <li>比對試算表、找出缺漏與金額差異</li>
-          <li>修正手機頁面的跑版與操作問題</li>
-          <li>用 Python 批次整理檔案、處理重複流程</li>
+    <section id="terms" class="resume-section terms-section" aria-labelledby="terms-heading">
+      <div class="terms-scope">
+        <h2 id="terms-heading">合作範圍與檢視方式</h2>
+        <ul class="scope-list">
+          <li>比對 Excel 或 CSV 試算表，找出漏列、重複與逐筆金額差異</li>
+          <li>修正手機網頁的跑版、溢出與觸控操作問題</li>
+          <li>使用 Python 撰寫批次檔案整理與重複作業自動化腳本</li>
         </ul>
       </div>
-      <p class="rates"><span>費率參考</span><strong>US$25–35 <small>/ 小時</small></strong>按件另議</p>
+
+      <aside class="terms-card" aria-label="費率參考與洽詢方式">
+        <h3>費率參考</h3>
+        <p class="rate-value">US$25–35 <span class="rate-unit">/ 小時</span></p>
+        <p class="rate-note">按件另議。</p>
+        <p class="inquiry-note">
+          如需評估報價或討論需求，請直接透過<strong>原接案平台站內訊息</strong>洽詢；本頁不公開個人電話、信箱或通訊帳號。
+        </p>
+        <a class="github-link" href="https://github.com/zhixuli0406">前往 GitHub 個人檔案 <span aria-hidden="true">↗</span></a>
+      </aside>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><span>Louis Li</span><a href="https://github.com/zhixuli0406">GitHub 個人檔案 <span aria-hidden="true">↗</span></a></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <p>Louis Li 個人履歷與公開作品頁</p>
+      <p class="footer-note">零售對帳區塊為全虛構模擬資料；請透過原接案平台洽詢。</p>
+    </div>
+  </footer>
 </body>
 </html>
