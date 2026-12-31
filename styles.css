@@ -47,6 +47,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 dl,
 dd,
@@ -607,6 +608,154 @@ thead th {
   font-weight: 600;
 }
 
+/* Digital products (Ko-fi) and managed services (Fiverr) */
+.commerce-group {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.commerce-group + .commerce-group {
+  border-top-color: var(--line);
+}
+
+.commerce-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.commerce-group-header h3 {
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.commerce-meta {
+  margin-top: 0.15rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.secondary-cta:hover {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.product-grid,
+.service-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.commerce-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.1rem 1.15rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.commerce-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.commerce-card h4 {
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.price-tag {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.commerce-desc {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.commerce-actions {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.buy-cta,
+.order-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.buy-cta {
+  background: var(--accent);
+  color: var(--surface);
+  border: 1px solid var(--accent);
+}
+
+.buy-cta:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--surface);
+  text-decoration: none;
+}
+
+.order-cta {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.order-cta:hover {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.service-card {
+  justify-content: space-between;
+}
+
 /* Terms & Rates */
 .terms-section {
   display: grid;
@@ -826,6 +975,14 @@ thead th {
     align-items: start;
   }
 
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .terms-section {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   }
@@ -861,7 +1018,8 @@ thead th {
   .masthead-action,
   .segmented-control,
   .status-line,
-  .source-toggle {
+  .source-toggle,
+  .screen-only {
     display: none !important;
   }
 
@@ -1030,6 +1188,61 @@ thead th {
     break-inside: avoid;
   }
 
+  .commerce-section {
+    padding: 7pt 0;
+  }
+
+  .commerce-section .section-lead {
+    margin-top: 3pt;
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+
+  .commerce-group {
+    margin-top: 5pt;
+    padding-top: 4pt;
+    border-top: 0.75pt solid #999999;
+    break-inside: avoid;
+  }
+
+  .commerce-group-header h3 {
+    font-size: 9.5pt;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5pt;
+    margin-top: 4pt;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4pt 6pt;
+    margin-top: 4pt;
+  }
+
+  .commerce-card {
+    padding: 4pt 5pt;
+    background: #ffffff;
+    border-color: #999999;
+    gap: 2pt;
+    break-inside: avoid;
+  }
+
+  .commerce-card h4,
+  .price-tag {
+    font-size: 8.5pt;
+    line-height: 1.3;
+    color: #000000;
+  }
+
+  .commerce-desc,
+  .commerce-meta {
+    font-size: 8pt;
+    line-height: 1.35;
+    color: #333333;
+  }
+
   .terms-section {
     grid-template-columns: 1.3fr 1fr;
     gap: 14pt;
@@ -1063,8 +1276,8 @@ thead th {
   }
 
   .site-footer {
-    margin-top: 8pt;
-    padding-block: 6pt 0;
+    margin-top: 4pt;
+    padding-block: 4pt 0;
     border-top: 0.75pt solid #999999;
     font-size: 8.5pt;
     color: #333333;
