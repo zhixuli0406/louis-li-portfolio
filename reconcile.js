@@ -15,9 +15,15 @@
   const sourceToggle = document.getElementById("source-toggle");
   const sourcePanel = document.getElementById("source-panel");
   if (sourceToggle && sourcePanel) {
+    const toggleLabel = sourceToggle.querySelector(".toggle-label");
     const setExpanded = (expanded) => {
       sourceToggle.setAttribute("aria-expanded", String(expanded));
       sourcePanel.classList.toggle("is-collapsed", !expanded);
+      if (toggleLabel) {
+        toggleLabel.textContent = expanded
+          ? "收合原始兩份模擬表（訂單明細與撥款明細）"
+          : "展開檢視原始兩份模擬表（訂單明細與撥款明細）";
+      }
     };
     setExpanded(false);
     sourceToggle.addEventListener("click", () => {

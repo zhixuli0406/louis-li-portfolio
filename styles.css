@@ -189,7 +189,6 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.15rem 0.9rem;
-  order: 3;
   width: 100%;
   border-top: 1px solid var(--border-default);
   padding-top: 0.25rem;
@@ -198,6 +197,8 @@ a:hover {
 .site-nav a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   padding-inline: 0.2rem;
   color: var(--ink-secondary);
@@ -1172,6 +1173,11 @@ thead th {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .source-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
   .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1184,7 +1190,6 @@ thead th {
   }
 
   .site-nav {
-    order: 0;
     width: auto;
     border-top: 0;
     padding-top: 0;
@@ -1343,6 +1348,11 @@ thead th {
 
   .source-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .source-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   a[href^="http"]::after {
