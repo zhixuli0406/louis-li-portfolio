@@ -1,6 +1,6 @@
 "use strict";
 
-(function initResumeApp() {
+(function initPortfolioApp() {
   const formatter = new Intl.NumberFormat("zh-TW");
 
   // Print button binding without inline event handlers (strict CSP)
@@ -60,15 +60,18 @@
   const reconciledRows = orders.map(({ id, amount: expected }) => {
     const entry = payoutSummary.get(id) ?? { total: 0, count: 0 };
     const difference = entry.total - expected;
+    let status = "match";
     let note = "金額吻合";
     if (difference === 0 && entry.count > 1) {
       note = `合併 ${entry.count} 筆撥款，金額吻合`;
     } else if (difference < 0) {
+      status = "deficit";
       note = `少撥 ${formatter.format(Math.abs(difference))} 元`;
     } else if (difference > 0) {
+      status = "surplus";
       note = `溢撥 ${formatter.format(difference)} 元`;
     }
-    return { id, expected, paid: entry.total, difference, note };
+    return { id, expected, paid: entry.total, difference, status, note };
   });
 
   const differenceCount = reconciledRows.filter((row) => row.difference !== 0).length;
@@ -92,28 +95,33 @@
   updateSummaryValue("payouts-total", sumAmounts(payouts), "元");
   updateSummaryValue("difference-total", differenceCount, "筆");
 
-  // Build all rows once so print CSS can always render 001-003 without altering screen filter state
+  // Build all rows once so print CSS always renders 001-003 without altering screen filter state
   function buildAllRows() {
     const fragment = document.createDocumentFragment();
     for (const item of reconciledRows) {
       const tr = document.createElement("tr");
       tr.dataset.hasDiff = String(item.difference !== 0);
+      tr.dataset.status = item.status;
 
       const idCell = document.createElement("th");
       idCell.scope = "row";
       idCell.className = "order-id";
+      idCell.dataset.label = "訂單編號";
       idCell.textContent = item.id;
       tr.append(idCell);
 
       const expectedCell = tr.insertCell();
       expectedCell.className = "num";
+      expectedCell.dataset.label = "應收";
       expectedCell.textContent = formatter.format(item.expected);
 
       const paidCell = tr.insertCell();
       paidCell.className = "num";
+      paidCell.dataset.label = "撥款";
       paidCell.textContent = formatter.format(item.paid);
 
       const diffCell = tr.insertCell();
+      diffCell.dataset.label = "差額";
       if (item.difference === 0) {
         diffCell.className = "num delta-zero";
         diffCell.textContent = "0";
@@ -127,6 +135,7 @@
 
       const noteCell = tr.insertCell();
       noteCell.className = "note-col";
+      noteCell.dataset.label = "核對說明";
       noteCell.textContent = item.note;
 
       fragment.append(tr);

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Louis Li 個人履歷網站。專注 Excel 與 CSV 對帳、手機網頁跑版修正與 Python 批次自動化，附可操作零售對帳示範與公開作品紀錄。">
+  <meta name="description" content="Louis Li 個人作品集。專注 Excel 與 CSV 離線對帳、手機網頁破版修復與 Webhook／Python 自動化，提供互動對帳工作台、Ko-fi 離線工具、Fiverr 託管服務與公開開源作品。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Louis Li｜個人履歷與實作作品集</title>
+  <title>Louis Li｜個人作品集・離線對帳工具與自動化接案</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="reconcile.js"></script>
@@ -21,380 +21,524 @@
         <span class="brand-name">Louis Li</span>
       </a>
       <nav class="site-nav" aria-label="主要導覽">
-        <a href="#capabilities">專長範圍</a>
-        <a href="#reconcile">對帳示範</a>
+        <a href="#reconcile">互動示範</a>
+        <a href="#shop">數位工具</a>
+        <a href="#services">託管服務</a>
         <a href="#projects">公開作品</a>
-        <a href="#shop">工具與下單</a>
-        <a href="#terms">費率與洽詢</a>
+        <a href="#terms">合作說明</a>
       </nav>
-      <button id="print-resume" class="nav-print" type="button">列印履歷</button>
+      <button id="print-resume" class="nav-print" type="button">列印摘要</button>
     </div>
   </header>
 
-  <main id="main" tabindex="-1" class="container resume-sheet">
-    <section id="capabilities" class="masthead" aria-labelledby="resume-heading">
-      <div class="masthead-top">
-        <h1 id="resume-heading">Excel 對帳、手機修版與 <span class="nowrap">Python 自動化</span>，交出能逐筆驗收的結果。</h1>
-        <p class="masthead-summary">
-          我是 Louis Li，承接試算表核對、手機網頁修正與重複流程腳本化。下方直接提供可操作的零售對帳示範與已公開的 GitHub 實作，方便先確認做法再透過原平台洽詢。
-        </p>
-        <div class="masthead-action">
-          <a class="primary-cta" href="#reconcile">試算零售對帳示範 <span aria-hidden="true">↓</span></a>
+  <main id="main" tabindex="-1">
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-heading">Excel 對帳、手機修版與自動化，交出能逐筆驗收的成果。</h1>
+          <p class="hero-lead">
+            我是 Louis Li，專為電商營運、財務與接案團隊打造本機離線工具與穩定自動化流程。全程純文字非同步協作，先透過下方活體示範與公開原始碼確認做法，再決定買斷工具或委託客製。
+          </p>
+          <div class="hero-actions no-print">
+            <a class="btn btn-primary" href="#reconcile">體驗對帳活體示範 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="#shop">查看現成工具與服務</a>
+          </div>
         </div>
-      </div>
 
-      <div class="capability-grid" aria-label="核心服務價值">
-        <article class="capability-item">
-          <h2>Excel 與 CSV 對帳</h2>
-          <p>比對訂單與撥款等多份表格，以字串保留訂單編號前導零，按編號彙總並抓出總額相同卻藏在明細裡的缺漏與差額。</p>
-        </article>
-        <article class="capability-item">
-          <h2>手機網頁修正</h2>
-          <p>處理手機版跑版、水平溢出、表格截斷與按鈕不易點擊等操作問題，兼顧鍵盤導覽與小螢幕閱讀體驗。</p>
-        </article>
-        <article class="capability-item">
-          <h2>Python 自動化</h2>
-          <p>把人工反覆執行的批次檔案整理、格式清理與對帳核對步驟寫成可重複執行的 Python 腳本，減少手動失誤。</p>
-        </article>
+        <aside class="facts-card" aria-label="交付標準與直通入口">
+          <h2 class="facts-heading">交付基準與協作邊界</h2>
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>協作模式</dt>
+              <dd>全程純文字非同步（不需視訊或英文口說面試）</dd>
+            </div>
+            <div class="facts-row">
+              <dt>交付標準</dt>
+              <dd>320 / 390 / 1440px 實測・零外部追蹤・附自動化驗證</dd>
+            </div>
+            <div class="facts-row">
+              <dt>承接核心</dt>
+              <dd>CSV／Excel 對帳、手機破版修復、Webhook 與 Python 自動化</dd>
+            </div>
+          </dl>
+          <div class="facts-links no-print" aria-label="平台直通入口">
+            <a class="facts-pill" href="https://ko-fi.com/louisli/shop" target="_blank" rel="noopener noreferrer">Ko-fi 商店 <span aria-hidden="true">↗</span></a>
+            <a class="facts-pill" href="#services">Fiverr 託管</a>
+            <a class="facts-pill" href="https://www.tasker.com.tw/workroom/louis-li-dev" target="_blank" rel="noopener noreferrer">Tasker 工作室 <span aria-hidden="true">↗</span></a>
+            <a class="facts-pill" href="https://github.com/zhixuli0406" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section id="reconcile" class="resume-section" aria-labelledby="reconcile-heading">
-      <div class="section-header">
-        <h2 id="reconcile-heading">零售 Excel 對帳互動示範</h2>
-        <p class="section-lead">
-          模擬示範（全虛構資料）：以下兩份原始表的總額都是 1,000 元，單看合計難以察覺異常。以字串保留前導零並按訂單編號彙總撥款後，系統逐筆算出撥款減應收的差額，立即標出兩筆異常訂單。
-        </p>
-      </div>
-
-      <div class="ledger-panel">
-        <dl class="ledger-summary" aria-label="對帳摘要指標">
-          <div class="summary-cell">
-            <dt>訂單應收合計</dt>
-            <dd id="orders-total">1,000 <span class="unit">元</span></dd>
-          </div>
-          <div class="summary-cell">
-            <dt>平台撥款合計</dt>
-            <dd id="payouts-total">1,000 <span class="unit">元</span></dd>
-          </div>
-          <div class="summary-cell summary-cell-alert">
-            <dt>檢出差異訂單</dt>
-            <dd id="difference-total">2 <span class="unit">筆</span></dd>
-          </div>
-        </dl>
-
-        <div class="ledger-toolbar">
-          <div class="toolbar-meta">
-            <h3>逐筆核對結果</h3>
-            <p id="result-count" class="status-line" role="status" aria-live="polite">目前顯示 3 筆訂單（模擬資料）</p>
-            <p class="print-only-status">列印完整明細：共 3 筆模擬訂單（001 至 003），檢出 2 筆差異</p>
-          </div>
-          <div class="segmented-control" role="group" aria-label="核對結果篩選" id="filter-group" hidden>
-            <button id="filter-all" type="button" class="segment-btn" aria-pressed="true" data-mode="all">全部訂單（3）</button>
-            <button id="filter-diff" type="button" class="segment-btn" aria-pressed="false" data-mode="diff">只看差異（2）</button>
-          </div>
+    <section id="reconcile" class="page-section" aria-labelledby="reconcile-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="reconcile-heading">零售 Excel 對帳互動工作台</h2>
+          <p class="section-lead">
+            模擬示範（全虛構資料）：以下兩份原始表的總額都是 1,000 元，單看合計難以察覺異常。以字串保留前導零並按訂單編號彙總撥款後，系統逐筆算出撥款減應收的差額，立即標出兩筆異常訂單。
+          </p>
         </div>
 
-        <div class="table-wrap">
-          <table class="ledger-table">
-            <caption>模擬示範資料，金額單位為元。差額計算方式為撥款彙總減去應收金額。</caption>
-            <thead>
-              <tr>
-                <th scope="col">訂單</th>
-                <th scope="col" class="num">應收</th>
-                <th scope="col" class="num">撥款</th>
-                <th scope="col" class="num">差額</th>
-                <th scope="col" class="note-col">核對說明</th>
-              </tr>
-            </thead>
-            <tbody id="results">
-              <tr>
-                <th scope="row" class="order-id">001</th>
-                <td class="num">480</td>
-                <td class="num">480</td>
-                <td class="num delta-zero">0</td>
-                <td class="note-col">合併 2 筆撥款，金額吻合</td>
-              </tr>
-              <tr>
-                <th scope="row" class="order-id">002</th>
-                <td class="num">320</td>
-                <td class="num">300</td>
-                <td class="num delta-neg">−20</td>
-                <td class="note-col">少撥 20 元</td>
-              </tr>
-              <tr>
-                <th scope="row" class="order-id">003</th>
-                <td class="num">200</td>
-                <td class="num">220</td>
-                <td class="num delta-pos">+20</td>
-                <td class="note-col">溢撥 20 元</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="ledger-panel">
+          <dl class="ledger-summary" aria-label="對帳摘要指標">
+            <div class="summary-cell summary-cell-orders">
+              <dt>訂單應收合計</dt>
+              <dd id="orders-total">1,000 <span class="unit">元</span></dd>
+            </div>
+            <div class="summary-cell summary-cell-payouts">
+              <dt>平台撥款合計</dt>
+              <dd id="payouts-total">1,000 <span class="unit">元</span></dd>
+            </div>
+            <div class="summary-cell summary-cell-alert">
+              <dt>檢出差異訂單</dt>
+              <dd id="difference-total">2 <span class="unit">筆</span></dd>
+            </div>
+          </dl>
 
-        <div class="source-section">
-          <button id="source-toggle" class="source-toggle" type="button" aria-expanded="true" aria-controls="source-panel">
-            <span class="toggle-caret" aria-hidden="true"></span>
-            <span>展開檢視原始兩份模擬表（訂單明細與撥款明細）</span>
-          </button>
-          <div id="source-panel" class="source-panel">
-            <h4 class="print-only-heading">原始兩份模擬表（訂單明細與撥款明細）</h4>
-            <p class="source-note">
-              模擬資料設計說明：原始撥款表中，訂單 001 分兩次入帳（200 元與 280 元）；編號以文字格式保留前導零，避免在試算表中被轉成數字 1、2、3。
-            </p>
-            <div class="source-grid">
-              <div class="source-block">
-                <table class="source-table">
-                  <caption>原始訂單明細（模擬資料，單位：元）</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">訂單編號</th>
-                      <th scope="col" class="num">應收</th>
-                    </tr>
-                  </thead>
-                  <tbody id="orders">
-                    <tr><th scope="row" class="order-id">001</th><td class="num">480</td></tr>
-                    <tr><th scope="row" class="order-id">002</th><td class="num">320</td></tr>
-                    <tr><th scope="row" class="order-id">003</th><td class="num">200</td></tr>
-                  </tbody>
-                </table>
+          <div class="ledger-toolbar">
+            <div class="toolbar-meta">
+              <h3>逐筆核對結果</h3>
+              <p id="result-count" class="status-line" role="status" aria-live="polite">目前顯示 3 筆訂單（模擬資料）</p>
+              <p class="print-only-status">列印完整明細：共 3 筆模擬訂單（001 至 003），檢出 2 筆差異</p>
+            </div>
+            <div class="segmented-control no-print" role="group" aria-label="核對結果篩選" id="filter-group" hidden>
+              <button id="filter-all" type="button" class="segment-btn" aria-pressed="true" data-mode="all">全部訂單（3）</button>
+              <button id="filter-diff" type="button" class="segment-btn" aria-pressed="false" data-mode="diff">只看差異（2）</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <caption>模擬示範資料，金額單位為元。差額計算方式為撥款彙總減去應收金額。</caption>
+              <thead>
+                <tr>
+                  <th scope="col">訂單編號</th>
+                  <th scope="col" class="num">應收</th>
+                  <th scope="col" class="num">撥款</th>
+                  <th scope="col" class="num">差額</th>
+                  <th scope="col" class="note-col">核對說明</th>
+                </tr>
+              </thead>
+              <tbody id="results">
+                <tr data-has-diff="false" data-status="match">
+                  <th scope="row" class="order-id" data-label="訂單編號">001</th>
+                  <td class="num" data-label="應收">480</td>
+                  <td class="num" data-label="撥款">480</td>
+                  <td class="num delta-zero" data-label="差額">0</td>
+                  <td class="note-col" data-label="核對說明">合併 2 筆撥款，金額吻合</td>
+                </tr>
+                <tr data-has-diff="true" data-status="deficit">
+                  <th scope="row" class="order-id" data-label="訂單編號">002</th>
+                  <td class="num" data-label="應收">320</td>
+                  <td class="num" data-label="撥款">300</td>
+                  <td class="num delta-neg" data-label="差額">−20</td>
+                  <td class="note-col" data-label="核對說明">少撥 20 元</td>
+                </tr>
+                <tr data-has-diff="true" data-status="surplus">
+                  <th scope="row" class="order-id" data-label="訂單編號">003</th>
+                  <td class="num" data-label="應收">200</td>
+                  <td class="num" data-label="撥款">220</td>
+                  <td class="num delta-pos" data-label="差額">+20</td>
+                  <td class="note-col" data-label="核對說明">溢撥 20 元</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="source-section">
+            <button id="source-toggle" class="source-toggle no-print" type="button" aria-expanded="true" aria-controls="source-panel">
+              <span class="toggle-caret" aria-hidden="true"></span>
+              <span>展開檢視原始兩份模擬表（訂單明細與撥款明細）</span>
+            </button>
+            <div id="source-panel" class="source-panel">
+              <h4 class="print-only-heading">原始兩份模擬表（訂單明細與撥款明細）</h4>
+              <p class="source-note">
+                模擬資料設計說明：原始撥款表中，訂單 001 分兩次入帳（200 元與 280 元）；編號以文字格式保留前導零，避免在試算表中被轉成數字 1、2、3。
+              </p>
+              <div class="source-grid">
+                <div class="source-block">
+                  <table class="source-table">
+                    <caption>原始訂單明細（模擬資料，單位：元）</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">訂單編號</th>
+                        <th scope="col" class="num">應收</th>
+                      </tr>
+                    </thead>
+                    <tbody id="orders">
+                      <tr><th scope="row" class="order-id">001</th><td class="num">480</td></tr>
+                      <tr><th scope="row" class="order-id">002</th><td class="num">320</td></tr>
+                      <tr><th scope="row" class="order-id">003</th><td class="num">200</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="source-block">
+                  <table class="source-table">
+                    <caption>原始撥款明細（模擬資料，單位：元）</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">訂單編號</th>
+                        <th scope="col" class="num">單筆撥款</th>
+                      </tr>
+                    </thead>
+                    <tbody id="payouts">
+                      <tr><th scope="row" class="order-id">001</th><td class="num">200</td></tr>
+                      <tr><th scope="row" class="order-id">001</th><td class="num">280</td></tr>
+                      <tr><th scope="row" class="order-id">002</th><td class="num">300</td></tr>
+                      <tr><th scope="row" class="order-id">003</th><td class="num">220</td></tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <div class="source-block">
-                <table class="source-table">
-                  <caption>原始撥款明細（模擬資料，單位：元）</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">訂單編號</th>
-                      <th scope="col" class="num">單筆撥款</th>
-                    </tr>
-                  </thead>
-                  <tbody id="payouts">
-                    <tr><th scope="row" class="order-id">001</th><td class="num">200</td></tr>
-                    <tr><th scope="row" class="order-id">001</th><td class="num">280</td></tr>
-                    <tr><th scope="row" class="order-id">002</th><td class="num">300</td></tr>
-                    <tr><th scope="row" class="order-id">003</th><td class="num">220</td></tr>
-                  </tbody>
-                </table>
-              </div>
+            </div>
+          </div>
+
+          <div class="context-bridge">
+            <div class="bridge-copy">
+              <h3>需要處理真實 Big5／UTF-8 大表與 A4 稽核報告？</h3>
+              <p>可直接使用一次買斷的本機離線工具，或委託針對貴司報表格式客製對帳腳本。</p>
+            </div>
+            <div class="bridge-actions no-print">
+              <a class="btn btn-primary" href="https://ko-fi.com/s/dbf6ba374d" target="_blank" rel="noopener noreferrer">
+                買斷 Reconcile Pro v1.6（US$19+） <span aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/match-two-csv-files-and-flag-missing-and-duplicate-ids-with-python" target="_blank" rel="noopener noreferrer">
+                委託客製對帳（Fiverr US$75+） <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="resume-section" aria-labelledby="projects-heading">
-      <div class="section-header">
-        <h2 id="projects-heading">已核實公開作品與實作貢獻</h2>
-        <p class="section-lead">
-          以下皆為可公開查核的個人儲存庫與線上工具，不列出未公開案件、虛構雇主或推估數據。
-        </p>
-      </div>
-
-      <div class="project-list">
-        <article class="project-row">
-          <div class="project-title-col">
-            <h3>Decision Compass（決策羅盤）</h3>
-            <p class="project-role">互動決策網頁工具</p>
-          </div>
-          <div class="project-body-col">
-            <p>
-              將決策假設、機率估計、可能結果與反思提問整合於同一套網頁介面，並發佈為無須安裝即可直接試用的線上版本。
-            </p>
-            <div class="project-links">
-              <a href="https://zhixuli0406.github.io/decision-compass/">開啟線上試用 <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/zhixuli0406/decision-compass">檢視原始碼 <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-row">
-          <div class="project-title-col">
-            <h3>Agent Arena</h3>
-            <p class="project-role">配對比賽與網頁觀戰介面</p>
-          </div>
-          <div class="project-body-col">
-            <p>
-              實作讓 AI 代理參與配對比賽的競技場系統，並提供可直接在瀏覽器檢視對戰過程的網頁觀戰畫面。
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/zhixuli0406/agent-arena">檢視原始碼 <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-row">
-          <div class="project-title-col">
-            <h3>Baton</h3>
-            <p class="project-role">開發工作分派與交接工具</p>
-          </div>
-          <div class="project-body-col">
-            <p>
-              依據不同工具的能力分派開發工作，並在遇到用量上限時保留交接資訊，確保自動化與協作流程能順暢銜接。
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/zhixuli0406/baton">檢視原始碼 <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="shop" class="resume-section commerce-section" aria-labelledby="shop-heading">
-      <div class="section-header">
-        <h2 id="shop-heading">現成離線工具立即購買與託管服務下單</h2>
-        <p class="section-lead">
-          現成離線工具可於 Ko-fi 商店一次買斷並即時下載；客製開發與修復需求可透過 Fiverr 平台託管直接下單，全程純文字非同步協作。
-        </p>
-      </div>
-
-      <div class="commerce-group">
-        <div class="commerce-group-header">
+    <section id="shop" class="page-section" aria-labelledby="shop-heading">
+      <div class="container">
+        <div class="section-header section-header-split">
           <div>
-            <h3>Ko-fi 個人商店</h3>
-            <p class="commerce-meta">即時下載・免月費・本機離線運行</p>
+            <h2 id="shop-heading">現成離線數位工具（Ko-fi 一次買斷）</h2>
+            <p class="section-lead">
+              付款後即時下載、免月費訂閱、可於本機離線執行。皆為個人獨立開發並完成實機檢核的成品。
+            </p>
           </div>
-          <div class="commerce-header-action screen-only">
-            <a class="secondary-cta" href="https://ko-fi.com/louisli/shop" target="_blank" rel="noopener noreferrer">
+          <div class="section-header-action print-link-row">
+            <a class="btn btn-secondary" href="https://ko-fi.com/louisli/shop" target="_blank" rel="noopener noreferrer">
               前往 Ko-fi 商店總覽 <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
         <div class="product-grid">
-          <article class="commerce-card">
-            <div class="commerce-card-head">
-              <h4>Reconcile Pro v1.6</h4>
-              <p class="price-tag">US$19+</p>
-            </div>
-            <p class="commerce-desc">
-              雙表 CSV／Excel 本機離線對帳工具（支援 Big5／UTF-8、前導零保留、抵銷差額警示、BOM CSV 與 A4 稽核報告）。
-            </p>
-            <div class="commerce-actions screen-only">
-              <a class="buy-cta" href="https://ko-fi.com/s/dbf6ba374d" target="_blank" rel="noopener noreferrer" aria-label="前往 Ko-fi 購買 Reconcile Pro v1.6">
-                立即購買 <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="commerce-card">
-            <div class="commerce-card-head">
-              <h4>Lunar Order Kit v1.3</h4>
-              <p class="price-tag">US$24+</p>
-            </div>
-            <p class="commerce-desc">
-              台灣伴手禮年節一頁式 LINE 預購單模板（單一 JSON 設定、滿盒折扣與免運試算、免平台抽成）。
-            </p>
-            <div class="commerce-actions screen-only">
-              <a class="buy-cta" href="https://ko-fi.com/s/351e6c95a0" target="_blank" rel="noopener noreferrer" aria-label="前往 Ko-fi 購買 Lunar Order Kit v1.3">
-                立即購買 <span aria-hidden="true">↗</span>
-              </a>
+          <article class="product-card">
+            <figure class="card-media media-16-9">
+              <img
+                src="assets/reconcile-pro-cover.png"
+                alt="Reconcile Pro v1.6 離線雙表對帳工具介面封面，展示明細差異比對與稽核摘要"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Reconcile Pro v1.6</h3>
+                <p class="price-tag">US$19+</p>
+              </div>
+              <p class="card-desc">
+                匯入 CSV／TSV 檔，支援複製貼上 Excel 表格的本機離線雙表對帳工具。支援 Big5／UTF-8、前導零保留、抵銷差額警示、無效金額待複核、BOM CSV 匯出與 A4 稽核報告（瀏覽器實測範圍：Chrome）。
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-primary btn-full" href="https://ko-fi.com/s/dbf6ba374d" target="_blank" rel="noopener noreferrer" aria-label="前往 Ko-fi 購買 Reconcile Pro v1.6">
+                  立即前往 Ko-fi 購買 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </article>
 
-          <article class="commerce-card">
-            <div class="commerce-card-head">
-              <h4>Webhook Guard Kit v1.1</h4>
-              <p class="price-tag">US$29+</p>
-            </div>
-            <p class="commerce-desc">
-              零依賴 Python HMAC-SHA256 驗簽＋SQLite 防重複＋死信重送與 n8n 雙範本。
-            </p>
-            <div class="commerce-actions screen-only">
-              <a class="buy-cta" href="https://ko-fi.com/s/33fdbcecb6" target="_blank" rel="noopener noreferrer" aria-label="前往 Ko-fi 購買 Webhook Guard Kit v1.1">
-                立即購買 <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="commerce-group">
-        <div class="commerce-group-header">
-          <div>
-            <h3>Fiverr 平台託管快速下單</h3>
-            <p class="commerce-meta">@louis_li_0406・純文字非同步協作</p>
-          </div>
-        </div>
-
-        <div class="service-grid">
-          <article class="commerce-card service-card">
-            <div class="commerce-card-head">
-              <h4>n8n Webhook 除錯與防重複重試</h4>
-              <p class="price-tag">US$95–$295</p>
-            </div>
-            <div class="commerce-actions screen-only">
-              <a class="order-cta" href="https://www.fiverr.com/louis_li_0406/fix-and-harden-your-n8n-webhooks-with-deduplication-and-retry-queues" target="_blank" rel="noopener noreferrer" aria-label="前往 Fiverr 下單 n8n Webhook 除錯與防重複重試">
-                前往 Fiverr 下單 <span aria-hidden="true">↗</span>
-              </a>
+          <article class="product-card">
+            <figure class="card-media media-16-9">
+              <img
+                src="assets/lunar-order-kit-cover.png"
+                alt="Lunar Order Kit v1.3 台灣伴手禮年節一頁式 LINE 預購單模板桌面與手機雙欄封面"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Lunar Order Kit v1.3</h3>
+                <p class="price-tag">US$24+</p>
+              </div>
+              <p class="card-desc">
+                台灣伴手禮年節一頁式 LINE 預購單模板，採用單一 <code>#shop-config</code> JSON 設定、滿盒折扣與免運試算。模板本身一次買斷免平台抽成（外部主機、金流與 LINE 方案費用依各平台規定）。
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-primary btn-full" href="https://ko-fi.com/s/351e6c95a0" target="_blank" rel="noopener noreferrer" aria-label="前往 Ko-fi 購買 Lunar Order Kit v1.3">
+                  立即前往 Ko-fi 購買 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </article>
 
-          <article class="commerce-card service-card">
-            <div class="commerce-card-head">
-              <h4>客製 CSV／Excel 本機離線對帳工具</h4>
-              <p class="price-tag">US$75–$220</p>
-            </div>
-            <div class="commerce-actions screen-only">
-              <a class="order-cta" href="https://www.fiverr.com/louis_li_0406/match-two-csv-files-and-flag-missing-and-duplicate-ids-with-python" target="_blank" rel="noopener noreferrer" aria-label="前往 Fiverr 下單客製 CSV／Excel 本機離線對帳工具">
-                前往 Fiverr 下單 <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="commerce-card service-card">
-            <div class="commerce-card-head">
-              <h4>Shopify／WordPress 手機破版修復與首圖加速</h4>
-              <p class="price-tag">US$85–$245</p>
-            </div>
-            <div class="commerce-actions screen-only">
-              <a class="order-cta" href="https://www.fiverr.com/louis_li_0406/fix-shopify-or-wordpress-mobile-layout-overflow-and-slow-hero-images" target="_blank" rel="noopener noreferrer" aria-label="前往 Fiverr 下單 Shopify／WordPress 手機破版修復與首圖加速">
-                前往 Fiverr 下單 <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="commerce-card service-card">
-            <div class="commerce-card-head">
-              <h4>客製 AI Agent 工作流整合</h4>
-              <p class="price-tag">US$150</p>
-            </div>
-            <div class="commerce-actions screen-only">
-              <a class="order-cta" href="https://www.fiverr.com/louis_li_0406/build-a-custom-ai-agent-with-claude-openai-or-gemini-for-your-workflow-fbf0" target="_blank" rel="noopener noreferrer" aria-label="前往 Fiverr 下單客製 AI Agent 工作流整合">
-                前往 Fiverr 下單 <span aria-hidden="true">↗</span>
-              </a>
+          <article class="product-card">
+            <figure class="card-media media-16-9">
+              <img
+                src="assets/webhook-guard-cover.png"
+                alt="Webhook Guard Kit v1.1 零依賴 Python 驗簽伺服器與死信重送儀表板封面"
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Webhook Guard Kit v1.1</h3>
+                <p class="price-tag">US$29+</p>
+              </div>
+              <p class="card-desc">
+                零依賴 Python HMAC-SHA256 驗簽伺服器、設定時間窗與保留期間內 SQLite 同鍵去重、管理存取驗證與死信重送；附兩份經本機 Guard API 模擬測試的 n8n JSON 範本（尚未於實際 n8n 執行環境驗證匯入）。
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-primary btn-full" href="https://ko-fi.com/s/33fdbcecb6" target="_blank" rel="noopener noreferrer" aria-label="前往 Ko-fi 購買 Webhook Guard Kit v1.1">
+                  立即前往 Ko-fi 購買 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="terms" class="resume-section terms-section" aria-labelledby="terms-heading">
-      <div class="terms-scope">
-        <h2 id="terms-heading">合作範圍與檢視方式</h2>
-        <ul class="scope-list">
-          <li>比對 Excel 或 CSV 試算表，找出漏列、重複與逐筆金額差異</li>
-          <li>修正手機網頁的跑版、溢出與觸控操作問題</li>
-          <li>使用 Python 撰寫批次檔案整理與重複作業自動化腳本</li>
-        </ul>
-      </div>
+    <section id="services" class="page-section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="services-heading">託管接案服務與台灣直客入口</h2>
+          <p class="section-lead">
+            依所在地區與付款習慣分流：海外客戶可透過 Fiverr 託管下單，台灣客戶可直接前往 Tasker 出任務個人工作室以台幣洽談。皆採純文字非同步協作。
+          </p>
+        </div>
 
-      <aside class="terms-card" aria-label="費率參考與洽詢方式">
-        <h3>費率參考</h3>
-        <p class="rate-value">US$25–35 <span class="rate-unit">/ 小時</span></p>
-        <p class="rate-note">按件另議。</p>
-        <p class="inquiry-note">
-          如需評估報價或討論需求，請直接透過<strong>原接案平台站內訊息</strong>洽詢；本頁不公開個人電話、信箱或通訊帳號。
-        </p>
-        <a class="github-link" href="https://github.com/zhixuli0406">前往 GitHub 個人檔案 <span aria-hidden="true">↗</span></a>
-      </aside>
+        <div class="service-group">
+          <div class="subgroup-header">
+            <h3>Fiverr 平台託管（@louis_li_0406）</h3>
+            <p class="subgroup-meta">美金託管・明確範圍交付・純文字站內溝通</p>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card">
+              <div class="card-head">
+                <h4>n8n Webhook 除錯與防重複重試</h4>
+                <p class="price-tag">US$95–$295</p>
+              </div>
+              <p class="service-desc">
+                排查遺失或重複觸發的 Webhook 流程，補上驗簽、去重鍵與安全重試佇列，確保訂單與通知不再漏單。
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/fix-and-harden-your-n8n-webhooks-with-deduplication-and-retry-queues" target="_blank" rel="noopener noreferrer" aria-label="前往 Fiverr 下單 n8n Webhook 除錯與防重複重試">
+                  前往 Fiverr 下單 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="card-head">
+                <h4>客製 CSV／Excel 本機離線對帳工具</h4>
+                <p class="price-tag">US$75–$220</p>
+              </div>
+              <p class="service-desc">
+                依貴司訂單與撥款報表欄位客製 Python 對帳腳本，保留前導零、抓出缺漏與重複編號並輸出可驗收差異表。
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/match-two-csv-files-and-flag-missing-and-duplicate-ids-with-python" target="_blank" rel="noopener noreferrer" aria-label="前往 Fiverr 下單客製 CSV／Excel 本機離線對帳工具">
+                  前往 Fiverr 下單 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="card-head">
+                <h4>Shopify／WordPress 手機破版修復與首圖加速</h4>
+                <p class="price-tag">US$85–$245</p>
+              </div>
+              <p class="service-desc">
+                解決 320px／390px 手機螢幕橫向溢出、按鈕截斷與首圖載入過慢問題，交付前後對照實測截圖。
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/fix-shopify-or-wordpress-mobile-layout-overflow-and-slow-hero-images" target="_blank" rel="noopener noreferrer" aria-label="前往 Fiverr 下單 Shopify／WordPress 手機破版修復與首圖加速">
+                  前往 Fiverr 下單 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="card-head">
+                <h4>客製 AI Agent 工作流整合</h4>
+                <p class="price-tag">US$150</p>
+              </div>
+              <p class="service-desc">
+                將大型語言模型接入現有試算表、檔案整理或 API 工作流，設定清楚邊界與錯誤處理避免失控輸出。
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/build-a-custom-ai-agent-with-claude-openai-or-gemini-for-your-workflow-fbf0" target="_blank" rel="noopener noreferrer" aria-label="前往 Fiverr 下單客製 AI Agent 工作流整合">
+                  前往 Fiverr 下單 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="tasker-banner" aria-labelledby="tasker-heading">
+          <div class="tasker-copy">
+            <h3 id="tasker-heading">台灣直客專區｜Tasker 出任務個人工作室</h3>
+            <p>
+              提供台灣業主台幣計價、實名認證個人工作室溝通管道，適合電商對帳、網站手機修版與重複流程腳本化需求，全程純文字對齊規格與驗收標準。
+            </p>
+          </div>
+          <div class="tasker-action print-link-row">
+            <a class="btn btn-primary" href="https://www.tasker.com.tw/workroom/louis-li-dev" target="_blank" rel="noopener noreferrer">
+              前往 Tasker 出任務個人工作室 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="projects" class="page-section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="projects-heading">公開開源與系統實作</h2>
+          <p class="section-lead">
+            以下三件為可公開查核的個人儲存庫與線上工具，展示系統工具、AI 代理架構與瀏覽器端互動工程實作。
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card project-card-engineering">
+            <div class="engineering-banner">
+              <div class="tag-row" aria-label="技術標籤">
+                <span class="tech-tag">Rust</span>
+                <span class="tech-tag">MCP</span>
+                <span class="tech-tag">CLI</span>
+                <span class="tech-tag tech-tag-muted">v0.1.0</span>
+                <span class="tech-tag tech-tag-muted">MIT / Apache-2.0</span>
+              </div>
+              <p class="engineering-note">純命令列與系統層工具，著重安全邊界與可回滾部署。</p>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Baton</h3>
+                <span class="project-kind">系統工程工具</span>
+              </div>
+              <p class="card-desc">
+                開發工具任務分派與交接工具；具備個別明示授權開關（預設停用自動交接、外送與額度操作）與失敗回滾安裝機制，確保自動化交接過程可控且可追溯。
+              </p>
+              <div class="project-links print-link-row">
+                <a class="btn btn-secondary" href="https://github.com/zhixuli0406/baton" target="_blank" rel="noopener noreferrer">
+                  檢視 GitHub 原始碼 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="card-media media-16-10">
+              <img
+                src="assets/outprompt-preview.png"
+                alt="Outprompt（Agent Arena）網頁即時觀戰介面預覽，呈現 AI 代理配對賽況與評分面板"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Outprompt（Agent Arena）</h3>
+                <span class="project-kind">v0.0.1</span>
+              </div>
+              <p class="card-desc">
+                AI 代理配對競技與網頁即時觀戰平台，支援 MCP／CLI 接入與雙軸評分，讓不同代理在固定規則下進行可觀察的即時對局。
+              </p>
+              <div class="project-links print-link-row">
+                <a class="btn btn-secondary" href="https://github.com/zhixuli0406/agent-arena" target="_blank" rel="noopener noreferrer">
+                  檢視 GitHub 原始碼 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="card-media media-16-10">
+              <img
+                src="assets/decision-compass-preview.png"
+                alt="Decision Compass（決策羅盤）瀏覽器介面預覽，展示主觀機率估計、參考資料分列與本地決策日誌"
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Decision Compass（決策羅盤）</h3>
+                <span class="project-kind">互動網頁工具</span>
+              </div>
+              <p class="card-desc">
+                純瀏覽器互動決策分析與去偏誤反思工具，結合使用者主觀機率估計、歷史參考資料分列與可回看本地決策日誌（本工具僅輔助思考紀錄，不宣稱具自身對照試驗結果）。
+              </p>
+              <div class="project-links print-link-row">
+                <a class="btn btn-primary" href="https://zhixuli0406.github.io/decision-compass/" target="_blank" rel="noopener noreferrer">
+                  開啟線上版 <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/zhixuli0406/decision-compass" target="_blank" rel="noopener noreferrer">
+                  檢視原始碼 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms" class="page-section" aria-labelledby="terms-heading">
+      <div class="container terms-grid">
+        <div class="terms-scope">
+          <h2 id="terms-heading">合作方式與承接範圍</h2>
+          <p class="section-lead">
+            全程採用純文字非同步協作流程：您提供文字需求與範例檔案，我方回覆明確報價與驗收標準，完工後交付實測截圖與完整原始碼。
+          </p>
+          <ul class="scope-list">
+            <li>比對 Excel 或 CSV 試算表，保留前導零並抓出漏列、重複與逐筆金額差異</li>
+            <li>修正手機網頁的跑版、水平溢出、圖片效能與觸控操作問題</li>
+            <li>建置 Python 批次自動化腳本、Webhook 防重複驗簽與 API 工作流整合</li>
+          </ul>
+        </div>
+
+        <aside class="terms-card" aria-label="費率參考與洽詢方式">
+          <h3>費率參考</h3>
+          <p class="rate-value">US$25–35 <span class="rate-unit">/ 小時</span></p>
+          <p class="rate-note">亦提供固定範圍按件報價，細節於動工前以文字確認。</p>
+          <p class="inquiry-note">
+            如需評估報價或討論需求，請直接透過 <strong>Fiverr、Tasker 出任務或 Ko-fi 等原接案平台站內訊息</strong>洽詢；本頁不公開私人電話、住址或私人即時通訊帳號。
+          </p>
+          <div class="terms-links print-link-row">
+            <a class="btn btn-secondary" href="https://github.com/zhixuli0406" target="_blank" rel="noopener noreferrer">
+              前往 GitHub 個人檔案 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-bar">
-      <p>Louis Li 個人履歷與公開作品頁</p>
-      <p class="footer-note">零售對帳區塊為全虛構模擬資料；請透過原接案平台洽詢。</p>
+      <p>Louis Li 個人作品集與離線工具專頁</p>
+      <p class="footer-note">零售對帳示範為全虛構模擬資料；合作洽詢請透過原接案平台站內訊息。</p>
     </div>
   </footer>
 </body>
