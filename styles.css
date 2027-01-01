@@ -105,6 +105,10 @@ a:hover {
   top: 0.5rem;
   left: 0.75rem;
   z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0.65rem 1rem;
   background-color: var(--bg-obsidian);
   color: var(--bg-surface);
@@ -846,6 +850,10 @@ thead th {
   object-fit: cover;
 }
 
+.media-top img {
+  object-position: top;
+}
+
 .card-body {
   display: flex;
   flex-direction: column;
@@ -978,6 +986,10 @@ thead th {
   color: var(--bg-surface);
   border-bottom: 1px solid var(--border-default);
   aspect-ratio: 16 / 10;
+}
+
+.engineering-banner.media-16-9 {
+  aspect-ratio: 16 / 9;
 }
 
 .tag-row {
@@ -1322,6 +1334,8 @@ thead th {
   .print-only-heading {
     font-weight: 700;
     margin-bottom: 0.3rem;
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   .container {
@@ -1380,6 +1394,16 @@ thead th {
 
   .ledger-table tr.is-filtered-out {
     display: table-row !important;
+  }
+
+  .source-section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    break-before: page;
+    page-break-before: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .source-panel.is-collapsed {
