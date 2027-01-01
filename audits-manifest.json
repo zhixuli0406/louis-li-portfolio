@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "wangtea",
+    "name": "有記名茶 Wang Tea",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/wangtea.html",
+    "price": "NT$4,500"
+  },
+  {
+    "slug": "golden9",
+    "name": "黃金香肉乾",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/golden9.html",
+    "price": "NT$4,500（加選 LINE 團購單 NT$5,800）"
+  },
+  {
+    "slug": "beefpro",
+    "name": "阮的肉干",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/beefpro.html",
+    "price": "NT$4,800"
+  },
+  {
+    "slug": "yuxian",
+    "name": "魚香涎烏魚子",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/yuxian.html",
+    "price": "NT$4,500"
+  },
+  {
+    "slug": "foodstar",
+    "name": "滋美珍肉乾",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/foodstar.html",
+    "price": "NT$3,900"
+  },
+  {
+    "slug": "ziyuexuan",
+    "name": "日月軒海鮮烏魚子（高雄旗津）",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/ziyuexuan.html",
+    "price": "NT$3,900（加建一頁式 LINE 預購單 NT$5,800）"
+  },
+  {
+    "slug": "cjfood",
+    "name": "成記食品（肉乾專賣）",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/cjfood.html",
+    "price": "NT$3,900"
+  },
+  {
+    "slug": "zenique",
+    "name": "小茶栽堂 Zenique",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/zenique.html",
+    "price": "NT$3,900"
+  },
+  {
+    "slug": "food168",
+    "name": "俊美食品 Food168",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/food168.html",
+    "price": "NT$5,800"
+  }
+]

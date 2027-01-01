@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>阮的肉干｜2027 春節前官網實測體檢與修復預覽</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --danger-bg: #fef2f2;
+      --danger-fg: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-fg: #b45309;
+      --ok-bg: #ecfdf5;
+      --ok-fg: #047857;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #f8fafc;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #f8fafc;
+      padding: 36px 20px 32px;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 4.4vw, 32px);
+      line-height: 1.3;
+    }
+    .sub {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    .sub a { color: #99f6e4; text-decoration: underline; word-break: break-all; }
+    main {
+      padding: 24px 16px 56px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .metric {
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+    .metric.danger { background: var(--danger-bg); border-color: #fecaca; color: var(--danger-fg); }
+    .metric.warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn-fg); }
+    .metric.ok { background: var(--ok-bg); border-color: #a7f3d0; color: var(--ok-fg); }
+    .metric-label { font-size: 12px; font-weight: 600; opacity: 0.9; margin-bottom: 4px; }
+    .metric-val { font-size: 17px; font-weight: 800; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; color: #334155; }
+    .serp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .serp {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .serp.after {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+    .serp-tag {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .serp.after .serp-tag { color: var(--accent-dark); }
+    .serp-title {
+      color: #1a0dab;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .serp-desc {
+      color: #475569;
+      font-size: 13px;
+      margin: 0;
+    }
+    .savings {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 14px;
+      color: #134e4a;
+      font-weight: 600;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .cta-box h2 { color: #ffffff; margin-top: 0; }
+    .price {
+      font-size: 24px;
+      font-weight: 800;
+      color: #5eead4;
+      margin: 6px 0 10px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+    .btn-primary:hover { background: #2dd4bf; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge">極高優先｜缺少手機 Viewport 標籤 ・ 2027/01/01 實機檢核報告</div>
+      <h1>阮的肉干：官網首頁缺少手機 viewport 標籤、標題僅 6 字且缺 H1</h1>
+      <p class="sub">
+        受檢網址：<a href="https://www.beefpro.com.tw/beefpro/index.php" target="_blank" rel="noopener noreferrer">https://www.beefpro.com.tw/beefpro/index.php</a>
+        ｜ 檢測製作：力智栩（Louis Li，高雄獨立全端工程師）
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>一、2027/01/01 公開首頁實測數據</h2>
+      <div class="metrics">
+        <div class="metric danger">
+              <div class="metric-label">手機 Viewport 標籤</div>
+              <div class="metric-val">缺失（未設定）</div>
+            </div><div class="metric danger">
+              <div class="metric-label">首頁 &lt;title&gt; 長度</div>
+              <div class="metric-val">6 字（阮的肉干官網）</div>
+            </div><div class="metric warn">
+              <div class="metric-label">首頁 &lt;h1&gt; 主標</div>
+              <div class="metric-val">0 個（缺失）</div>
+            </div><div class="metric warn">
+              <div class="metric-label">最大單張圖檔</div>
+              <div class="metric-val">290.5 KB</div>
+            </div>
+      </div>
+      <div class="savings">補齊手機 viewport 與 320/390px 響應式樣式修正後，可立即消除手機縮放閱讀障礙並放大春節搜尋曝光。</div>
+    </section>
+
+    <section class="card">
+      <h2>二、具體發現項目</h2>
+      <ul>
+        <li>首頁 HTML 未偵測到 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;，手機開啟時會直接以桌機寬度縮小顯示，字體與按鈕極難點擊。</li>
+<li>網頁標題僅 6 字「阮的肉干官網」，未涵蓋「肉乾禮盒」「2027 春節伴手禮」「爆漿牛肉乾」等高轉換搜尋字。</li>
+<li>缺少 &lt;h1&gt; 主標題，且首頁含 290.5 KB 圖檔（wpicon_img_57199.jpg）可一併壓縮。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>三、優化前後對照預覽</h2>
+      <div class="serp-grid">
+        <div class="serp">
+          <div class="serp-tag">目前現況</div>
+          <div class="serp-title">阮的肉干官網</div>
+          <p class="serp-desc">阮的肉干創新在地好味，用心傳承百年！阮在台灣話中是我和我們的意思...</p>
+        </div>
+        <div class="serp after">
+          <div class="serp-tag">2027 春節建議優化版</div>
+          <div class="serp-title">阮的肉干官網｜2027 春節肉乾禮盒・台北伴手禮團購推薦</div>
+          <p class="serp-desc">台北在地肉乾品牌「阮的肉干」，2027 新年肉乾禮盒、爆漿牛肉乾與筷子肉乾團購首選，獨立包裝好分享，手機一鍵輕鬆下單。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>四、48 小時交付項目（不碰金流與既有資料）</h2>
+      <ul>
+        <li>補齊 &lt;meta name=&quot;viewport&quot;&gt; 與 320px/390px 手機版關鍵溢出／字級修正 CSS 補丁</li>
+<li>更新 2027 春節肉乾禮盒 &lt;title&gt; 與補齊 &lt;h1&gt; 結構</li>
+<li>修復前後手機實機截圖對照與檔案差異清單（不更動既有購物車與金流）</li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>免先付訂金・驗收滿意再匯款</h2>
+      <div class="price">NT$4,800</div>
+      <p style="margin:0;color:#cbd5e1;font-size:14px;">
+        免先付訂金｜48 小時先看修復對照，滿意再匯款。我先在 48 小時內製作正式修復對照與測試預覽給您確認，覺得有效再匯款才交付正式檔；若不合用完全 0 費用。個人承攬可配合填寫勞務報酬單。
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:a6693432@gmail.com?subject=%E6%83%B3%E5%85%88%E7%9C%8B%E6%AD%A3%E5%BC%8F%E4%BF%AE%E5%BE%A9%E9%A0%90%E8%A6%BD%EF%BD%9C%E9%98%AE%E7%9A%84%E8%82%89%E5%B9%B2%EF%BC%88%E5%85%8D%E8%A8%82%E9%87%91%2048h%20%E6%B8%AC%E8%A9%A6%EF%BC%89&body=%E5%8A%9B%E6%99%BA%E6%A0%A9%E6%82%A8%E5%A5%BD%EF%BC%8C%0A%0A%E6%88%91%E7%9C%8B%E4%BA%86%E6%82%A8%E6%95%B4%E7%90%86%E7%9A%84%20%E9%98%AE%E7%9A%84%E8%82%89%E5%B9%B2%20%E5%AF%A6%E6%B8%AC%E9%AB%94%E6%AA%A2%E5%A0%B1%E5%91%8A%EF%BC%8C%E6%83%B3%E5%85%88%E7%9C%8B%2048%20%E5%B0%8F%E6%99%82%E5%85%8D%E8%A8%82%E9%87%91%E6%B8%AC%E8%A9%A6%E9%A0%90%E8%A6%BD%E3%80%82%0A%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%EF%BC%9A%0A%E6%96%B9%E4%BE%BF%E8%81%AF%E7%B9%AB%E6%96%B9%E5%BC%8F%EF%BC%88Email%20/%20LINE%EF%BC%89%EF%BC%9A%0A">回信預約 48h 免費測試預覽</a>
+        <a class="btn btn-secondary" href="https://zhixuli0406.github.io/louis-li-portfolio/" target="_blank" rel="noopener noreferrer">查看個人作品集與離線實作示範</a>
+      </div>
+    </section>
+
+    <footer>
+      本報告僅依據公開網頁 HTTP 回應自動量測產出，供貴司內部評估參考（已設定 noindex 不供搜尋引擎收錄）。<br />
+      力智栩 Louis Li ｜ a6693432@gmail.com ｜ 個人獨立承攬
+    </footer>
+  </main>
+</body>
+</html>
