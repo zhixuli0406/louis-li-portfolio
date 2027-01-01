@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>礁溪若水溫泉旅館｜2027 春節前官網實測體檢與修復預覽</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --danger-bg: #fef2f2;
+      --danger-fg: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-fg: #b45309;
+      --ok-bg: #ecfdf5;
+      --ok-fg: #047857;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #f8fafc;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #f8fafc;
+      padding: 36px 20px 32px;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 4.4vw, 32px);
+      line-height: 1.3;
+    }
+    .sub {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    .sub a { color: #99f6e4; text-decoration: underline; word-break: break-all; }
+    main {
+      padding: 24px 16px 56px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .metric {
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+    .metric.danger { background: var(--danger-bg); border-color: #fecaca; color: var(--danger-fg); }
+    .metric.warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn-fg); }
+    .metric.ok { background: var(--ok-bg); border-color: #a7f3d0; color: var(--ok-fg); }
+    .metric-label { font-size: 12px; font-weight: 600; opacity: 0.9; margin-bottom: 4px; }
+    .metric-val { font-size: 17px; font-weight: 800; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; color: #334155; }
+    .serp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .serp {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .serp.after {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+    .serp-tag {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .serp.after .serp-tag { color: var(--accent-dark); }
+    .serp-title {
+      color: #1a0dab;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .serp-desc {
+      color: #475569;
+      font-size: 13px;
+      margin: 0;
+    }
+    .savings {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 14px;
+      color: #134e4a;
+      font-weight: 600;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .cta-box h2 { color: #ffffff; margin-top: 0; }
+    .price {
+      font-size: 24px;
+      font-weight: 800;
+      color: #5eead4;
+      margin: 6px 0 10px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+    .btn-primary:hover { background: #2dd4bf; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge">高優先｜首頁大圖 2.50 MB（單圖 968 KB）且缺 H1 ・ 2027/01/01 實機檢核報告</div>
+      <h1>礁溪若水溫泉旅館：首頁 27 張圖中前 15 張達 2.50 MB（單張 nature1.png 達 968 KB）且缺 H1 與完整摘要</h1>
+      <p class="sub">
+        受檢網址：<a href="https://www.rshotspring.com.tw/" target="_blank" rel="noopener noreferrer">https://www.rshotspring.com.tw/</a>
+        ｜ 檢測製作：力智栩（Louis Li，高雄獨立全端工程師）
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>一、2027/01/01 公開首頁實測數據</h2>
+      <div class="metrics">
+        <div class="metric warn">
+              <div class="metric-label">首頁總圖片數</div>
+              <div class="metric-val">27 張</div>
+            </div><div class="metric danger">
+              <div class="metric-label">前 15 圖實測體積</div>
+              <div class="metric-val">2.50 MB</div>
+            </div><div class="metric danger">
+              <div class="metric-label">最大單張 PNG</div>
+              <div class="metric-val">968.4 KB</div>
+            </div><div class="metric warn">
+              <div class="metric-label">首頁 &lt;h1&gt; / 摘要</div>
+              <div class="metric-val">缺 H1｜摘要僅 33 字</div>
+            </div>
+      </div>
+      <div class="savings">將超大 PNG 轉檔優化後預估可減重 75% 以上，顯著加快手機旅客查詢房型與訂房的速度。</div>
+    </section>
+
+    <section class="card">
+      <h2>二、具體發現項目</h2>
+      <ul>
+        <li>2027/01/01 實測首頁單張 PNG（images/nature1.png）即達 968.4 KB，3 張超過 250 KB、前 15 圖合計 2.50 MB。</li>
+<li>首頁缺少 &lt;h1&gt; 主標，且 &lt;meta description&gt; 僅 33 字，未帶入「礁溪溫泉住宿」「2027 春節泡湯」高搜尋詞。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>三、優化前後對照預覽</h2>
+      <div class="serp-grid">
+        <div class="serp">
+          <div class="serp-tag">目前現況</div>
+          <div class="serp-title">宜蘭民宿 礁溪若水溫泉旅館-台灣官方網站</div>
+          <p class="serp-desc">天然溫泉美人湯，遠離熙來攘往的街道，群山擁抱，清新空氣搭配蟬鳴鳥叫</p>
+        </div>
+        <div class="serp after">
+          <div class="serp-tag">2027 春節建議優化版</div>
+          <div class="serp-title">礁溪若水溫泉旅館｜宜蘭礁溪美人湯・2027 春節泡湯住宿官網</div>
+          <p class="serp-desc">宜蘭礁溪「若水溫泉旅館」，群山環繞天然美人湯獨立湯屋與溫馨客房，2027 春節與週末泡湯住宿立即線上查詢空房。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>四、48 小時交付項目（不碰金流與既有資料）</h2>
+      <ul>
+        <li>首頁超大 PNG 圖檔壓縮與 WebP 優化包（保留原圖備份與逐張對照）</li>
+<li>補齊首頁 &lt;h1&gt; 主標與 2027 春節礁溪溫泉高點擊 SEO 摘要建議</li>
+<li>320px / 390px 手機版訂房頁體驗實測截圖對照</li>
+      </ul>
+    </section>
+
+    <section class="cta-box">
+      <h2>免先付訂金・驗收滿意再匯款</h2>
+      <div class="price">NT$4,500</div>
+      <p style="margin:0;color:#cbd5e1;font-size:14px;">
+        免先付訂金｜48 小時先看修復對照，滿意再匯款。我先在 48 小時內製作正式修復對照與測試預覽給您確認，覺得有效再匯款才交付正式檔；若不合用完全 0 費用。個人承攬可配合填寫勞務報酬單。
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:a6693432@gmail.com?subject=%E6%83%B3%E5%85%88%E7%9C%8B%E6%AD%A3%E5%BC%8F%E4%BF%AE%E5%BE%A9%E9%A0%90%E8%A6%BD%EF%BD%9C%E7%A4%81%E6%BA%AA%E8%8B%A5%E6%B0%B4%E6%BA%AB%E6%B3%89%E6%97%85%E9%A4%A8%EF%BC%88%E5%85%8D%E8%A8%82%E9%87%91%2048h%20%E6%B8%AC%E8%A9%A6%EF%BC%89&body=%E5%8A%9B%E6%99%BA%E6%A0%A9%E6%82%A8%E5%A5%BD%EF%BC%8C%0A%0A%E6%88%91%E7%9C%8B%E4%BA%86%E6%82%A8%E6%95%B4%E7%90%86%E7%9A%84%20%E7%A4%81%E6%BA%AA%E8%8B%A5%E6%B0%B4%E6%BA%AB%E6%B3%89%E6%97%85%E9%A4%A8%20%E5%AF%A6%E6%B8%AC%E9%AB%94%E6%AA%A2%E5%A0%B1%E5%91%8A%EF%BC%8C%E6%83%B3%E5%85%88%E7%9C%8B%2048%20%E5%B0%8F%E6%99%82%E5%85%8D%E8%A8%82%E9%87%91%E6%B8%AC%E8%A9%A6%E9%A0%90%E8%A6%BD%E3%80%82%0A%0A%E8%81%AF%E7%B5%A1%E4%BA%BA%EF%BC%9A%0A%E6%96%B9%E4%BE%BF%E8%81%AF%E7%B9%AB%E6%96%B9%E5%BC%8F%EF%BC%88Email%20/%20LINE%EF%BC%89%EF%BC%9A%0A">回信預約 48h 免費測試預覽</a>
+        <a class="btn btn-secondary" href="https://zhixuli0406.github.io/louis-li-portfolio/" target="_blank" rel="noopener noreferrer">查看個人作品集與離線實作示範</a>
+      </div>
+    </section>
+
+    <footer>
+      本報告僅依據公開網頁 HTTP 回應自動量測產出，供貴司內部評估參考（已設定 noindex 不供搜尋引擎收錄）。<br />
+      力智栩 Louis Li ｜ a6693432@gmail.com ｜ 個人獨立承攬
+    </footer>
+  </main>
+</body>
+</html>

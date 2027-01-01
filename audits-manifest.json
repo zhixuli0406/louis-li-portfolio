@@ -76,5 +76,29 @@
     "name": "望月 Patisserie La Lune",
     "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/lalune.html",
     "price": "NT$4,500"
+  },
+  {
+    "slug": "slsvilla",
+    "name": "沙里仙溫泉渡假村（南投東埔）",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/slsvilla.html",
+    "price": "NT$4,800"
+  },
+  {
+    "slug": "rshotspring",
+    "name": "礁溪若水溫泉旅館",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/rshotspring.html",
+    "price": "NT$4,500"
+  },
+  {
+    "slug": "mabhotel",
+    "name": "山水妍旅館系列（宜蘭礁溪）",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/mabhotel.html",
+    "price": "NT$4,500"
+  },
+  {
+    "slug": "ayawan",
+    "name": "ㄚ一丫旺溫泉渡假村（台東知本）",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/ayawan.html",
+    "price": "NT$4,800"
   }
 ]
