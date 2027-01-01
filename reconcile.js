@@ -1,7 +1,48 @@
 "use strict";
 
 (function initPortfolioApp() {
-  const formatter = new Intl.NumberFormat("zh-TW");
+  const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
+  const formatter = new Intl.NumberFormat(isEnglish ? "en-US" : "zh-TW");
+
+  const i18n = isEnglish
+    ? {
+        sourceHide: "Hide source sample tables (Orders & Payouts)",
+        sourceShow: "Show source sample tables (Orders & Payouts)",
+        noteMatch: "Exact match",
+        noteMerged: (count) => `Merged ${count} payouts, exact match`,
+        noteDeficit: (amt) => `Underpaid by ${amt} TWD`,
+        noteSurplus: (amt) => `Overpaid by ${amt} TWD`,
+        unitCurrency: "TWD",
+        unitOrders: "orders",
+        colOrderId: "Order ID",
+        colExpected: "Expected",
+        colPaid: "Payout",
+        colDiff: "Delta",
+        colNote: "Notes",
+        statusDiff: (count) => `Showing ${count} mismatched orders (sample data)`,
+        statusAll: (count) => `Showing ${count} orders (sample data)`,
+        filterAll: (count) => `All orders (${count})`,
+        filterDiff: (count) => `Mismatches only (${count})`,
+      }
+    : {
+        sourceHide: "收合原始兩份模擬表（訂單明細與撥款明細）",
+        sourceShow: "展開檢視原始兩份模擬表（訂單明細與撥款明細）",
+        noteMatch: "金額吻合",
+        noteMerged: (count) => `合併 ${count} 筆撥款，金額吻合`,
+        noteDeficit: (amt) => `少撥 ${amt} 元`,
+        noteSurplus: (amt) => `溢撥 ${amt} 元`,
+        unitCurrency: "元",
+        unitOrders: "筆",
+        colOrderId: "訂單編號",
+        colExpected: "應收",
+        colPaid: "撥款",
+        colDiff: "差額",
+        colNote: "核對說明",
+        statusDiff: (count) => `目前顯示 ${count} 筆差異訂單（模擬資料）`,
+        statusAll: (count) => `目前顯示 ${count} 筆訂單（模擬資料）`,
+        filterAll: (count) => `全部訂單（${count}）`,
+        filterDiff: (count) => `只看差異（${count}）`,
+      };
 
   // Print button binding without inline event handlers (strict CSP)
   const printButton = document.getElementById("print-resume");
@@ -20,9 +61,7 @@
       sourceToggle.setAttribute("aria-expanded", String(expanded));
       sourcePanel.classList.toggle("is-collapsed", !expanded);
       if (toggleLabel) {
-        toggleLabel.textContent = expanded
-          ? "收合原始兩份模擬表（訂單明細與撥款明細）"
-          : "展開檢視原始兩份模擬表（訂單明細與撥款明細）";
+        toggleLabel.textContent = expanded ? i18n.sourceHide : i18n.sourceShow;
       }
     };
     setExpanded(false);
@@ -67,15 +106,15 @@
     const entry = payoutSummary.get(id) ?? { total: 0, count: 0 };
     const difference = entry.total - expected;
     let status = "match";
-    let note = "金額吻合";
+    let note = i18n.noteMatch;
     if (difference === 0 && entry.count > 1) {
-      note = `合併 ${entry.count} 筆撥款，金額吻合`;
+      note = i18n.noteMerged(entry.count);
     } else if (difference < 0) {
       status = "deficit";
-      note = `少撥 ${formatter.format(Math.abs(difference))} 元`;
+      note = i18n.noteDeficit(formatter.format(Math.abs(difference)));
     } else if (difference > 0) {
       status = "surplus";
-      note = `溢撥 ${formatter.format(difference)} 元`;
+      note = i18n.noteSurplus(formatter.format(difference));
     }
     return { id, expected, paid: entry.total, difference, status, note };
   });
@@ -97,9 +136,9 @@
     target.replaceChildren(formatter.format(value), " ", unitSpan);
   }
 
-  updateSummaryValue("orders-total", sumAmounts(orders), "元");
-  updateSummaryValue("payouts-total", sumAmounts(payouts), "元");
-  updateSummaryValue("difference-total", differenceCount, "筆");
+  updateSummaryValue("orders-total", sumAmounts(orders), i18n.unitCurrency);
+  updateSummaryValue("payouts-total", sumAmounts(payouts), i18n.unitCurrency);
+  updateSummaryValue("difference-total", differenceCount, i18n.unitOrders);
 
   // Build all rows once so print CSS always renders 001-003 without altering screen filter state
   function buildAllRows() {
@@ -112,22 +151,22 @@
       const idCell = document.createElement("th");
       idCell.scope = "row";
       idCell.className = "order-id";
-      idCell.dataset.label = "訂單編號";
+      idCell.dataset.label = i18n.colOrderId;
       idCell.textContent = item.id;
       tr.append(idCell);
 
       const expectedCell = tr.insertCell();
       expectedCell.className = "num";
-      expectedCell.dataset.label = "應收";
+      expectedCell.dataset.label = i18n.colExpected;
       expectedCell.textContent = formatter.format(item.expected);
 
       const paidCell = tr.insertCell();
       paidCell.className = "num";
-      paidCell.dataset.label = "撥款";
+      paidCell.dataset.label = i18n.colPaid;
       paidCell.textContent = formatter.format(item.paid);
 
       const diffCell = tr.insertCell();
-      diffCell.dataset.label = "差額";
+      diffCell.dataset.label = i18n.colDiff;
       if (item.difference === 0) {
         diffCell.className = "num delta-zero";
         diffCell.textContent = "0";
@@ -141,7 +180,7 @@
 
       const noteCell = tr.insertCell();
       noteCell.className = "note-col";
-      noteCell.dataset.label = "核對說明";
+      noteCell.dataset.label = i18n.colNote;
       noteCell.textContent = item.note;
 
       fragment.append(tr);
@@ -164,8 +203,8 @@
 
     if (statusLine) {
       statusLine.textContent = onlyDiff
-        ? `目前顯示 ${visibleCount} 筆差異訂單（模擬資料）`
-        : `目前顯示 ${visibleCount} 筆訂單（模擬資料）`;
+        ? i18n.statusDiff(visibleCount)
+        : i18n.statusAll(visibleCount);
     }
 
     if (filterAllButton && filterDiffButton) {
@@ -177,8 +216,8 @@
   buildAllRows();
 
   if (filterGroup && filterAllButton && filterDiffButton) {
-    filterAllButton.textContent = `全部訂單（${reconciledRows.length}）`;
-    filterDiffButton.textContent = `只看差異（${differenceCount}）`;
+    filterAllButton.textContent = i18n.filterAll(reconciledRows.length);
+    filterDiffButton.textContent = i18n.filterDiff(differenceCount);
 
     const buttons = [filterAllButton, filterDiffButton];
 

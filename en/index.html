@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Louis Li personal portfolio. Local CSV/Excel reconciliation tools, mobile layout fixes, and webhook/Python automation with a live reconciliation demo, Ko-fi tools, Fiverr services, and public open-source repositories.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Louis Li | Personal Portfolio, Offline Reconciliation Tools &amp; Automation</title>
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://zhixuli0406.github.io/louis-li-portfolio/">
+  <link rel="alternate" hreflang="en" href="https://zhixuli0406.github.io/louis-li-portfolio/en/">
+  <link rel="alternate" hreflang="x-default" href="https://zhixuli0406.github.io/louis-li-portfolio/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../reconcile.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="#main">
+        <span class="brand-mark" aria-hidden="true">LL</span>
+        <span class="brand-name">Louis Li</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#reconcile">Live Demo</a>
+        <a href="#shop">Digital Tools</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Open Source</a>
+        <a href="#terms">Terms</a>
+      </nav>
+      <div class="header-actions">
+        <a class="nav-lang" href="../" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁中</a>
+        <button id="print-resume" class="nav-print" type="button">Print Summary</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-heading">CSV reconciliation, mobile layout fixes, and webhook automation you can verify row by row.</h1>
+          <p class="hero-lead">
+            I am Louis Li. I build browser-local tools and repeatable automation scripts for e-commerce operations, finance teams, and small businesses. All work is handled through text-only async collaboration. Inspect the live reconciliation demo and public repositories below before buying a tool or ordering custom work.
+          </p>
+          <div class="hero-actions no-print">
+            <a class="btn btn-primary" href="#reconcile">Try Reconciliation Demo <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="#shop">Browse Tools &amp; Services</a>
+          </div>
+        </div>
+
+        <aside class="facts-card" aria-label="Delivery standards and platform links">
+          <h2 class="facts-heading">Delivery Standards &amp; Working Scope</h2>
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>Collaboration</dt>
+              <dd>Text-only async communication (no video calls or live spoken interviews)</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Verification</dt>
+              <dd>Tested at 320 / 390 / 1440px, zero external trackers, automated checks included</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Core Focus</dt>
+              <dd>CSV/Excel reconciliation, mobile layout overflow fixes, webhooks and Python automation</dd>
+            </div>
+          </dl>
+          <div class="facts-links no-print" aria-label="Platform links">
+            <a class="facts-pill" href="https://ko-fi.com/louisli/shop" target="_blank" rel="noopener noreferrer">Ko-fi Shop <span aria-hidden="true">↗</span></a>
+            <a class="facts-pill" href="#services">Fiverr Services</a>
+            <a class="facts-pill" href="https://www.tasker.com.tw/workroom/louis-li-dev" target="_blank" rel="noopener noreferrer">Tasker (TW) <span aria-hidden="true">↗</span></a>
+            <a class="facts-pill" href="https://github.com/zhixuli0406" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="reconcile" class="page-section" aria-labelledby="reconcile-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="reconcile-heading">Retail CSV Reconciliation Workbench</h2>
+          <p class="section-lead">
+            Simulated sample (synthetic data): both source tables sum to 1,000 TWD, so top-line totals hide the discrepancy. Preserving leading zeros as text and aggregating payouts by order ID computes payout minus expected per order and surfaces two offsetting errors.
+          </p>
+        </div>
+
+        <div class="ledger-panel">
+          <dl class="ledger-summary" aria-label="Reconciliation summary metrics">
+            <div class="summary-cell summary-cell-orders">
+              <dt>Orders Expected</dt>
+              <dd id="orders-total">1,000 <span class="unit">TWD</span></dd>
+            </div>
+            <div class="summary-cell summary-cell-payouts">
+              <dt>Platform Payouts</dt>
+              <dd id="payouts-total">1,000 <span class="unit">TWD</span></dd>
+            </div>
+            <div class="summary-cell summary-cell-alert">
+              <dt>Mismatched Orders</dt>
+              <dd id="difference-total">2 <span class="unit">orders</span></dd>
+            </div>
+          </dl>
+
+          <div class="ledger-toolbar">
+            <div class="toolbar-meta">
+              <h3>Row-by-Row Reconciliation</h3>
+              <p id="result-count" class="status-line" role="status" aria-live="polite">Showing 3 orders (sample data)</p>
+              <p class="print-only-status">Full print ledger: 3 sample orders (001 to 003), 2 mismatches flagged</p>
+            </div>
+            <div class="segmented-control no-print" role="group" aria-label="Filter reconciliation rows" id="filter-group" hidden>
+              <button id="filter-all" type="button" class="segment-btn" aria-pressed="true" data-mode="all">All orders (3)</button>
+              <button id="filter-diff" type="button" class="segment-btn" aria-pressed="false" data-mode="diff">Mismatches only (2)</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <caption>Simulated sample data in TWD. Delta equals aggregated payout minus expected order amount.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Order ID</th>
+                  <th scope="col" class="num">Expected</th>
+                  <th scope="col" class="num">Payout</th>
+                  <th scope="col" class="num">Delta</th>
+                  <th scope="col" class="note-col">Notes</th>
+                </tr>
+              </thead>
+              <tbody id="results">
+                <tr data-has-diff="false" data-status="match">
+                  <th scope="row" class="order-id" data-label="Order ID">001</th>
+                  <td class="num" data-label="Expected">480</td>
+                  <td class="num" data-label="Payout">480</td>
+                  <td class="num delta-zero" data-label="Delta">0</td>
+                  <td class="note-col" data-label="Notes">Merged 2 payouts, exact match</td>
+                </tr>
+                <tr data-has-diff="true" data-status="deficit">
+                  <th scope="row" class="order-id" data-label="Order ID">002</th>
+                  <td class="num" data-label="Expected">320</td>
+                  <td class="num" data-label="Payout">300</td>
+                  <td class="num delta-neg" data-label="Delta">−20</td>
+                  <td class="note-col" data-label="Notes">Underpaid by 20 TWD</td>
+                </tr>
+                <tr data-has-diff="true" data-status="surplus">
+                  <th scope="row" class="order-id" data-label="Order ID">003</th>
+                  <td class="num" data-label="Expected">200</td>
+                  <td class="num" data-label="Payout">220</td>
+                  <td class="num delta-pos" data-label="Delta">+20</td>
+                  <td class="note-col" data-label="Notes">Overpaid by 20 TWD</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="source-section">
+            <button id="source-toggle" class="source-toggle no-print" type="button" aria-expanded="true" aria-controls="source-panel">
+              <span class="toggle-caret" aria-hidden="true"></span>
+              <span class="toggle-label">Hide source sample tables (Orders &amp; Payouts)</span>
+            </button>
+            <div id="source-panel" class="source-panel">
+              <h4 class="print-only-heading">Source Sample Tables (Orders &amp; Payouts)</h4>
+              <p class="source-note">
+                Sample data note: in the payouts table, order 001 arrives in two installments (200 TWD and 280 TWD). Order IDs are kept as strings so leading zeros are not stripped into integers 1, 2, and 3.
+              </p>
+              <div class="source-grid">
+                <div class="source-block">
+                  <table class="source-table">
+                    <caption>Source Orders (sample data, TWD)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Order ID</th>
+                        <th scope="col" class="num">Expected</th>
+                      </tr>
+                    </thead>
+                    <tbody id="orders">
+                      <tr><th scope="row" class="order-id">001</th><td class="num">480</td></tr>
+                      <tr><th scope="row" class="order-id">002</th><td class="num">320</td></tr>
+                      <tr><th scope="row" class="order-id">003</th><td class="num">200</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="source-block">
+                  <table class="source-table">
+                    <caption>Source Payouts (sample data, TWD)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Order ID</th>
+                        <th scope="col" class="num">Installment</th>
+                      </tr>
+                    </thead>
+                    <tbody id="payouts">
+                      <tr><th scope="row" class="order-id">001</th><td class="num">200</td></tr>
+                      <tr><th scope="row" class="order-id">001</th><td class="num">280</td></tr>
+                      <tr><th scope="row" class="order-id">002</th><td class="num">300</td></tr>
+                      <tr><th scope="row" class="order-id">003</th><td class="num">220</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="context-bridge">
+            <div class="bridge-copy">
+              <h3>Need Big5/UTF-8 files and A4 audit reports on real spreadsheets?</h3>
+              <p>Use the one-time local tool directly, or order a custom Python reconciliation script tailored to your columns.</p>
+            </div>
+            <div class="bridge-actions no-print">
+              <a class="btn btn-primary" href="https://ko-fi.com/s/dbf6ba374d" target="_blank" rel="noopener noreferrer">
+                Buy Reconcile Pro v1.6 (US$19+) <span aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/match-two-csv-files-and-flag-missing-and-duplicate-ids-with-python" target="_blank" rel="noopener noreferrer">
+                Order Custom Script (Fiverr US$35+) <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="page-section" aria-labelledby="shop-heading">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <h2 id="shop-heading">Offline Digital Tools (Ko-fi One-Time License)</h2>
+            <p class="section-lead">
+              Instant download after purchase, no recurring subscription, designed to run locally without sending your files to external servers.
+            </p>
+          </div>
+          <div class="section-header-action print-link-row">
+            <a class="btn btn-secondary" href="https://ko-fi.com/louisli/shop" target="_blank" rel="noopener noreferrer">
+              View Ko-fi Shop <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="engineering-banner media-16-9">
+              <div class="tag-row" aria-label="Technology tags">
+                <span class="tech-tag">HTML / JS</span>
+                <span class="tech-tag">Local-only</span>
+                <span class="tech-tag">Big5 / UTF-8</span>
+                <span class="tech-tag tech-tag-muted">v1.6</span>
+                <span class="tech-tag tech-tag-muted">EN / zh-TW UI</span>
+              </div>
+              <p class="engineering-note">Browser-local two-table CSV/TSV and pasted Excel reconciliation with A4 audit print.</p>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Reconcile Pro v1.6</h3>
+                <p class="price-tag">US$19+</p>
+              </div>
+              <p class="card-desc">
+                Imports CSV/TSV and pasted Excel tables locally in Chrome; preserves leading zeros, handles Big5/UTF-8, flags duplicates and offsetting deltas, and exports BOM CSV and an A4 print audit report. Browser tested: Chrome.
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-primary btn-full" href="https://ko-fi.com/s/dbf6ba374d" target="_blank" rel="noopener noreferrer" aria-label="Buy Reconcile Pro v1.6 on Ko-fi">
+                  Buy on Ko-fi <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="engineering-banner media-16-9">
+              <div class="tag-row" aria-label="Technology tags">
+                <span class="tech-tag">Static HTML</span>
+                <span class="tech-tag">#shop-config JSON</span>
+                <span class="tech-tag tech-tag-muted">v1.3</span>
+                <span class="tech-tag tech-tag-muted">zh-TW web UI</span>
+              </div>
+              <p class="engineering-note">Single-file pre-order storefront template configured via JSON; ships with a zh-TW storefront UI.</p>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Lunar Order Kit v1.3</h3>
+                <p class="price-tag">US$24+</p>
+              </div>
+              <p class="card-desc">
+                Single-file static pre-order page template configured via <code>#shop-config</code> JSON, with box-tier discounts and free-shipping calculation. One-time template license only (external hosting, payment, and LINE plan fees depend on respective providers).
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-primary btn-full" href="https://ko-fi.com/s/351e6c95a0" target="_blank" rel="noopener noreferrer" aria-label="Buy Lunar Order Kit v1.3 on Ko-fi">
+                  Buy on Ko-fi <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <figure class="card-media media-16-9 media-top">
+              <img
+                src="../assets/webhook-guard-en-preview.png"
+                alt="Webhook Guard Kit v1.1 English delivery and replay monitor showing processed events, duplicates skipped, dead letters, and rejected signatures"
+                width="1440"
+                height="900"
+                decoding="async"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Webhook Guard Kit v1.1</h3>
+                <p class="price-tag">US$29+</p>
+              </div>
+              <p class="card-desc">
+                Stdlib Python HMAC-SHA256 verification server, SQLite idempotency within configured time/retention windows, admin access check, and dead-letter replay; ships with two n8n workflow JSON templates tested against the local Guard API simulation (not yet import-tested in a live n8n instance).
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-primary btn-full" href="https://ko-fi.com/s/33fdbcecb6" target="_blank" rel="noopener noreferrer" aria-label="Buy Webhook Guard Kit v1.1 on Ko-fi">
+                  Buy on Ko-fi <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="page-section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="services-heading">Managed Services &amp; Taiwan Direct Channel</h2>
+          <p class="section-lead">
+            International clients can order fixed-scope services through Fiverr escrow; Taiwan-based clients can message directly in TWD via Tasker. All engagements run via text-only async communication.
+          </p>
+        </div>
+
+        <div class="service-group">
+          <div class="subgroup-header">
+            <h3>Fiverr Escrow (@louis_li_0406)</h3>
+            <p class="subgroup-meta">USD escrow, written acceptance criteria, on-platform text messaging</p>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card">
+              <div class="card-head">
+                <h4>n8n Webhook Debugging &amp; Deduplication</h4>
+                <p class="price-tag">US$45–$295</p>
+              </div>
+              <p class="service-desc">
+                Trace dropped or duplicate webhook triggers, add signature checks, idempotency keys, and bounded retry queues so orders and notifications stay consistent.
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/fix-and-harden-your-n8n-webhooks-with-deduplication-and-retry-queues" target="_blank" rel="noopener noreferrer" aria-label="Order n8n Webhook Debugging and Deduplication on Fiverr">
+                  Order on Fiverr <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="card-head">
+                <h4>Custom CSV/Excel Reconciliation Script</h4>
+                <p class="price-tag">US$35–$220</p>
+              </div>
+              <p class="service-desc">
+                Build a local Python reconciliation script matched to your order and payout columns, preserving leading zeros and flagging missing, duplicate, or mismatched rows.
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/match-two-csv-files-and-flag-missing-and-duplicate-ids-with-python" target="_blank" rel="noopener noreferrer" aria-label="Order Custom CSV or Excel Reconciliation Script on Fiverr">
+                  Order on Fiverr <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="card-head">
+                <h4>Shopify/WordPress Mobile Layout &amp; Hero Image Fix</h4>
+                <p class="price-tag">US$40–$245</p>
+              </div>
+              <p class="service-desc">
+                Fix horizontal overflow, clipped buttons, and slow hero images on 320px and 390px viewports, delivered with before-and-after verification screenshots.
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/fix-shopify-or-wordpress-mobile-layout-overflow-and-slow-hero-images" target="_blank" rel="noopener noreferrer" aria-label="Order Shopify or WordPress Mobile Layout Fix on Fiverr">
+                  Order on Fiverr <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="card-head">
+                <h4>Custom AI Agent Workflow Integration</h4>
+                <p class="price-tag">US$150</p>
+              </div>
+              <p class="service-desc">
+                Connect LLM APIs to existing spreadsheets, file pipelines, or internal endpoints with explicit schema constraints and deterministic error handling.
+              </p>
+              <div class="card-actions print-link-row">
+                <a class="btn btn-secondary" href="https://www.fiverr.com/louis_li_0406/build-a-custom-ai-agent-with-claude-openai-or-gemini-for-your-workflow-fbf0" target="_blank" rel="noopener noreferrer" aria-label="Order Custom AI Agent Workflow Integration on Fiverr">
+                  Order on Fiverr <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="tasker-banner" aria-labelledby="tasker-heading">
+          <div class="tasker-copy">
+            <h3 id="tasker-heading">Taiwan Direct Channel | Tasker Personal Workroom</h3>
+            <p>
+              TWD billing and verified individual workroom messaging for Taiwan-based clients needing e-commerce reconciliation, mobile layout fixes, or repeatable workflow scripts, coordinated asynchronously in writing.
+            </p>
+          </div>
+          <div class="tasker-action print-link-row">
+            <a class="btn btn-primary" href="https://www.tasker.com.tw/workroom/louis-li-dev" target="_blank" rel="noopener noreferrer">
+              Visit Tasker Workroom <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="projects" class="page-section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="projects-heading">Public Open-Source &amp; Systems Work</h2>
+          <p class="section-lead">
+            Three inspectable personal repositories and browser tools covering CLI/MCP systems work, agent evaluation, and local-first interactive software.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card project-card-engineering">
+            <div class="engineering-banner">
+              <div class="tag-row" aria-label="Technology tags">
+                <span class="tech-tag">Rust</span>
+                <span class="tech-tag">MCP</span>
+                <span class="tech-tag">CLI</span>
+                <span class="tech-tag tech-tag-muted">v0.1.0</span>
+                <span class="tech-tag tech-tag-muted">MIT / Apache-2.0</span>
+              </div>
+              <p class="engineering-note">CLI and systems tooling focused on explicit permission boundaries and atomic rollback.</p>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Baton</h3>
+                <span class="project-kind">Systems Tool</span>
+              </div>
+              <p class="card-desc">
+                Rust MCP server and CLI for task delegation and handoff with explicit opt-in switches (auto-handoff, outbound, and quota operations off by default) and atomic backup/rollback install.
+              </p>
+              <div class="project-links print-link-row">
+                <a class="btn btn-secondary" href="https://github.com/zhixuli0406/baton" target="_blank" rel="noopener noreferrer">
+                  View Source on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="card-media media-16-10">
+              <img
+                src="../assets/outprompt-preview.png"
+                alt="Outprompt Agent Arena live web spectator UI showing multiplayer AI agent matches and scoring panels"
+                width="1280"
+                height="800"
+                decoding="async"
+              >
+            </figure>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Outprompt (Agent Arena)</h3>
+                <span class="project-kind">v0.0.1</span>
+              </div>
+              <p class="card-desc">
+                Multiplayer AI agent arena and live web spectator UI over MCP/CLI. The arena never requires, holds, or uses model API keys; local agents connect over MCP/CLI so keys stay on the user's machine.
+              </p>
+              <div class="project-links print-link-row">
+                <a class="btn btn-secondary" href="https://github.com/zhixuli0406/agent-arena" target="_blank" rel="noopener noreferrer">
+                  View Source on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="engineering-banner">
+              <div class="tag-row" aria-label="Technology tags">
+                <span class="tech-tag">Browser-local</span>
+                <span class="tech-tag">Zero backend</span>
+                <span class="tech-tag tech-tag-muted">zh-TW web UI</span>
+                <span class="tech-tag tech-tag-muted">Open Source</span>
+              </div>
+              <p class="engineering-note">Client-side decision journal and debiasing tool; ships with a zh-TW browser UI.</p>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Decision Compass</h3>
+                <span class="project-kind">Browser Tool</span>
+              </div>
+              <p class="card-desc">
+                Browser-local decision journal and debiasing tool combining user-entered subjective probabilities with separated external reference notes (thinking aid only; makes no claim of controlled trial results).
+              </p>
+              <div class="project-links print-link-row">
+                <a class="btn btn-primary" href="https://zhixuli0406.github.io/decision-compass/" target="_blank" rel="noopener noreferrer">
+                  Open Live App <span aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/zhixuli0406/decision-compass" target="_blank" rel="noopener noreferrer">
+                  View Source <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms" class="page-section" aria-labelledby="terms-heading">
+      <div class="container terms-grid">
+        <div class="terms-scope">
+          <h2 id="terms-heading">How We Work &amp; Scope</h2>
+          <p class="section-lead">
+            All engagements run through text-only async workflows: send your written requirements and anonymized sample files, receive a fixed quote and acceptance checklist, and get source code plus verification screenshots upon delivery.
+          </p>
+          <ul class="scope-list">
+            <li>Reconcile Excel or CSV tables, preserving leading zeros and flagging missing, duplicate, and mismatched rows</li>
+            <li>Fix mobile layout breaks, horizontal overflow, slow hero images, and small touch targets</li>
+            <li>Build Python batch automation scripts, HMAC webhook verification, idempotency queues, and API workflows</li>
+          </ul>
+        </div>
+
+        <aside class="terms-card" aria-label="Rate reference and contact channel">
+          <h3>Rate Reference</h3>
+          <p class="rate-value">US$25–35 <span class="rate-unit">/ hr</span></p>
+          <p class="rate-note">Fixed-scope project quotes are also available and confirmed in writing before work starts.</p>
+          <p class="inquiry-note">
+            For quotes or scope questions, please message directly through <strong>Fiverr, Tasker, or Ko-fi</strong>. Private phone numbers, street addresses, and personal chat IDs are not published on this page.
+          </p>
+          <div class="terms-links print-link-row">
+            <a class="btn btn-secondary" href="https://github.com/zhixuli0406" target="_blank" rel="noopener noreferrer">
+              View GitHub Profile <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <p>Louis Li Personal Portfolio &amp; Offline Tools</p>
+      <p class="footer-note">Reconciliation workbench uses synthetic sample data; inquiries via platform messaging only.</p>
+    </div>
+  </footer>
+</body>
+</html>
