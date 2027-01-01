@@ -52,5 +52,29 @@
     "name": "俊美食品 Food168",
     "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/food168.html",
     "price": "NT$5,800"
+  },
+  {
+    "slug": "dashu",
+    "name": "幸福原味（高雄大樹鳳梨酥）",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/dashu.html",
+    "price": "NT$3,900（加建一頁式春節 LINE 團購單 NT$5,800）"
+  },
+  {
+    "slug": "oesea",
+    "name": "OESEA 海上先生",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/oesea.html",
+    "price": "NT$4,500"
+  },
+  {
+    "slug": "chickcool",
+    "name": "小雞吃果 ChickCool",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/chickcool.html",
+    "price": "NT$3,900"
+  },
+  {
+    "slug": "lalune",
+    "name": "望月 Patisserie La Lune",
+    "audit_url": "https://zhixuli0406.github.io/louis-li-portfolio/audits/lalune.html",
+    "price": "NT$4,500"
   }
 ]
